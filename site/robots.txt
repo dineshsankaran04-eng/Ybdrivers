@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dineshsankaran04-eng.github.io/Ybdrivers/sitemap.xml
+Sitemap: https://ybdrivers.in/sitemap.xml

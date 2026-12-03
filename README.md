@@ -1,7 +1,7 @@
 # YBDrivers website
 
 Static website for YBDrivers, verified acting drivers in Chennai.
-Live (GitHub Pages): https://dineshsankaran04-eng.github.io/Ybdrivers/
+Live: https://ybdrivers.in/ (GitHub Pages, DNS at Hover)
 
 ## Folders
 

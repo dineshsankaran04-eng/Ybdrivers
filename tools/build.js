@@ -5,8 +5,8 @@ const path = require('path');
 const RT = require('./yb-runtime.js');
 
 const [SRC, IMG, OUT] = process.argv.slice(2);
-// Public address of the site. Change this one line when the site moves to ybdrivers.in.
-const BASE = process.env.SITE_BASE || 'https://dineshsankaran04-eng.github.io/Ybdrivers/';
+// Public address of the site (custom domain set in GitHub Settings → Pages; DNS at Hover).
+const BASE = process.env.SITE_BASE || 'https://ybdrivers.in/';
 
 const PAGES = {
   'Main.dc.html': { out: 'index.html', map: true, desc: 'Book a verified, trained acting driver for your own car in Chennai. City trips, outstation, monthly drivers and valet parking. Clear prices, 24x7 on WhatsApp.' },
