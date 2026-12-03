@@ -67,15 +67,18 @@ input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px sol
 <p style="margin: 0 0 12px; color: #BDBDBD">Planning a wedding? Read our <a class="yb-link" href="BlogValet.dc.html" style="color: #53FD97; font-weight: 600">valet parking checklist for wedding halls</a>.</p>
 <p style="margin: 0; color: #BDBDBD">Prefer to talk? <a class="yb-link" href="tel:+919884467150" style="color: #53FD97; font-weight: 600">+91 98844 67150</a></p>
 </div>
-<form aria-label="Business quote" style="flex: 1 1 520px; min-width: 0; background: #fff; color: #000; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Your name<input type="text"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Company / venue<input type="text"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Phone<input type="tel" placeholder="+91"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Need<select><option>Event / wedding valet</option><option>Hospital patient transport</option><option>Dealer test drives / service pickup</option><option>Executive drivers</option><option>Vehicle movement</option></select></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date(s)<input type="text" placeholder="e.g. 18 Jan or ongoing"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Drivers needed<input type="number" min="1" placeholder="e.g. 10"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">Anything else<textarea rows="3"></textarea></label>
-<button type="button" class="pill yb-btn yb-btn--ink" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Request quote</button>
+<form aria-label="Business quote" novalidate style="flex: 1 1 520px; min-width: 0; background: #fff; color: #000; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Your name <span aria-hidden="true" style="color: #B42318">*</span><input type="text" name="name" value="{{f.name}}" onInput="{{on.name}}" required aria-required="true"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Company / venue<input type="text" name="company" value="{{f.company}}" onInput="{{on.company}}"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Phone <span aria-hidden="true" style="color: #B42318">*</span><input type="tel" name="phone" value="{{f.phone}}" onInput="{{on.phone}}" placeholder="+91" required aria-required="true"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Need<select name="need" onChange="{{on.need}}"><option>Event / wedding valet</option><option>Hospital patient transport</option><option>Dealer test drives / service pickup</option><option>Executive drivers</option><option>Vehicle movement</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date(s)<input type="text" name="dates" value="{{f.dates}}" onInput="{{on.dates}}" placeholder="e.g. 18 Jan or ongoing"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Drivers needed<input type="number" name="drivers" value="{{f.drivers}}" onInput="{{on.drivers}}" placeholder="e.g. 10"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">Anything else<textarea name="notes" rows="3" onInput="{{on.notes}}">{{f.notes}}</textarea></label>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" style="grid-column: 1 / -1; margin: 0; font-size: 14px; font-weight: 600; color: #B42318">{{err}}</p></sc-if>
+<button type="button" onClick="{{submit}}" class="pill yb-btn yb-btn--ink" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Request quote on WhatsApp</button>
+<p style="grid-column: 1 / -1; margin: -4px 0 0; font-size: 13px; color: #5E5E5E">We reply within working hours with a written quote. <span aria-hidden="true" style="color: #B42318">*</span> Required.</p>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div role="status" style="grid-column: 1 / -1; background: #EAFBF1; border: 1px solid #D6F2E0; border-radius: 16px; padding: 16px 18px; color: #08361C; font-size: 15px; line-height: 1.55"><strong style="display: block; margin-bottom: 4px">WhatsApp is ready with your quote request. Just tap Send.</strong>Didn’t open? <a class="yb-link" href="{{waUrl}}" target="_blank" rel="noopener" style="color: #0E5C34; font-weight: 600">Open WhatsApp</a> or <a class="yb-link" href="{{mailUrl}}" style="color: #0E5C34; font-weight: 600">send it by email</a>.</div></sc-if>
 </form>
 </div>
 </section>
@@ -86,6 +89,29 @@ input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px sol
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
   renderVals() {
+    const DEF = { name: '', company: '', phone: '', need: 'Event / wedding valet', dates: '', drivers: '', notes: '' };
+    const REQ = ['name', 'phone'];
+    const NAMES = { name: 'your name', phone: 'phone' };
+    const SUBJECT = 'Business quote request';
+    const BUILD = (f) => ['Hi YBDrivers, I\'d like a business quote.', '', 'Name: ' + f.name, 'Company / venue: ' + (f.company || '-'), 'Phone: ' + f.phone, 'Need: ' + f.need, 'Date(s): ' + (f.dates || '-'), 'Drivers needed: ' + (f.drivers || '-'), 'Notes: ' + (f.notes || '-'), '', '(Sent from the YBDrivers website)'];
+
+    const S = this.state || {};
+    const f = Object.assign({}, DEF, S.f || {});
+    const on = {};
+    Object.keys(DEF).forEach((k) => { on[k] = (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '', sent: false }); });
+    const digits = (v) => String(v || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0(?=\d{10}$)/, '');
+    const lines = BUILD(f);
+    const text = lines.join('\n');
+    const waUrl = 'https://wa.me/919884467150?text=' + encodeURIComponent(text);
+    const mailUrl = 'mailto:ybdriversofficial@gmail.com?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(text);
+    const submit = () => {
+      const miss = REQ.filter((k) => !String(f[k] || '').trim());
+      if (miss.length) { this.setState({ err: 'Please fill in: ' + miss.map((k) => NAMES[k]).join(', ') + '.', sent: false }); return; }
+      if (digits(f.phone).length !== 10) { this.setState({ err: 'Please enter a 10-digit mobile number.', sent: false }); return; }
+      this.setState({ err: '', sent: true });
+      if (typeof window !== 'undefined') { const w = window.open(waUrl, '_blank', 'noopener'); if (!w) window.location.href = waUrl; }
+    };
+    const FORM = { f, on, submit, err: S.err || '', sent: !!S.sent, waUrl, mailUrl };
     const SIMG = {"Wedding halls & venues": "/_blob/39c302ca70f592d34d67ed4f1b9967fd", "Event planners": "/_blob/efa02789566e5c7ee5d8cfc2fac8f00c", "Hospitals": "/_blob/5478b81a3b1bcbf2e6656b679738c791"};
     const segs = [
         { t: 'Wedding halls & venues', b: 'Uniformed valet teams with a supervisor, planned with your venue before the day.', photo: 'kalyana mandapam entrance' },
@@ -95,7 +121,7 @@ class Component extends DCLogic {
         { t: 'Hotels & restaurants', b: 'Guest valet and drivers on request for guests’ own cars.', photo: 'hotel porte-cochère' },
         { t: 'Corporates & IT parks', b: 'On-call drivers for senior staff and visiting executives.', photo: 'IT park on OMR' }
     ];
-    return { segs: segs.map(x => ({ ...x, img: SIMG[x.t] || '', has: !!SIMG[x.t], none: !SIMG[x.t] })) };
+    return Object.assign(FORM, { segs: segs.map(x => ({ ...x, img: SIMG[x.t] || '', has: !!SIMG[x.t], none: !SIMG[x.t] })) });
   }
 }
 </script>

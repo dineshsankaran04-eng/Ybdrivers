@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy policy — YBDrivers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+a{color:#0E5C34}a:hover{color:#000}
+.art p{margin:0 0 18px;font-size:17px;line-height:1.7;color:#222}
+.art h2{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;font-size:26px;font-weight:800;line-height:1.25;margin:44px 0 14px;scroll-margin-top:96px}
+.art ul{margin:0 0 18px;padding-left:22px;font-size:17px;line-height:1.7;color:#222}
+.art li{margin-bottom:8px}
+.legal-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.legal-tbl th,.legal-tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #EBEBEB;line-height:1.5}
+.legal-tbl th{background:#F7F7F7;font-weight:700}
+.legal-tbl tr:last-child td{border-bottom:0}
+@media (max-width:900px){.legal-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding-top:24px!important}.legal-toc{position:static!important}.legal-toc ul:first-of-type{display:none!important}.legal-toc p:first-of-type{display:none}}
+@media (max-width:600px){.legal-art h2{font-size:22px!important}header h1{font-size:34px!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="none" hint-size="100%,88px"></dc-import></div>
+<dc-import name="Legal" doc="privacy" hint-size="100%,3600px"></dc-import>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

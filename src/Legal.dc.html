@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policy page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000">
+<header style="background: #EAFBF1; padding: 48px 0 40px">
+<div class="wrap" style="max-width: 1120px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4B4B4B; margin-bottom: 18px"><a class="yb-link" href="Main.dc.html" style="color: #4B4B4B">Home</a> / <span style="color: #000">{{d.title}}</span></nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; background: #FFE7B8; color: #000; padding: 4px 12px; border-radius: 999px">Draft · to be confirmed before launch</span>
+<h1 style="font-size: 48px; font-weight: 800; line-height: 1.08; margin: 16px 0 14px">{{d.title}}</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #4B4B4B">{{d.lead}}</p>
+<p style="margin: 16px 0 0; font-size: 14px; color: #4B4B4B">Last updated: <mark class="yb-ph">date of launch</mark></p>
+</div>
+</header>
+
+<div class="wrap legal-grid" style="max-width: 1120px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px">
+<aside class="legal-toc" style="align-self: start; position: sticky; top: 96px">
+<p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5E5E">On this page</p>
+<ul style="list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{d.toc}}" as="t" hint-placeholder-count="8"><li><a href="{{t.href}}" class="yb-navlink" style="display: block; padding: 8px 12px; border-radius: 12px; text-decoration: none; color: #000; font-size: 15px">{{t.text}}</a></li></sc-for>
+</ul>
+<p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5E5E">Policies</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="3"><li><a href="{{o.href}}" aria-current="{{o.current}}" class="yb-navlink" style="{{o.style}}">{{o.title}}</a></li></sc-for>
+</ul>
+</aside>
+
+<article class="art legal-art" style="min-width: 0; max-width: 760px">
+<div role="note" style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 16px 18px; margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: #4B4B4B"><strong style="color: #000">How to read this draft:</strong> items marked like <mark class="yb-ph">this</mark> are values YBDrivers still has to confirm. Most are suggestions based on what similar driver services in India charge. This page is not legal advice; please have it reviewed before launch.</div>
+<sc-for list="{{d.blocks}}" as="b" hint-placeholder-count="10">
+<sc-if value="{{b.isH2}}" hint-placeholder-val="{{false}}"><h2 id="{{b.id}}">{{b.text}}</h2></sc-if>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}"><p><sc-for list="{{b.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}">{{g.tx}}</a></sc-if><sc-if value="{{g.ph}}" hint-placeholder-val="{{false}}"><mark class="yb-ph">{{g.tx}}</mark></sc-if></sc-for></p></sc-if>
+<sc-if value="{{b.isUl}}" hint-placeholder-val="{{false}}"><ul><sc-for list="{{b.items}}" as="it" hint-placeholder-count="3"><li><sc-for list="{{it.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}">{{g.tx}}</a></sc-if><sc-if value="{{g.ph}}" hint-placeholder-val="{{false}}"><mark class="yb-ph">{{g.tx}}</mark></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{b.isNote}}" hint-placeholder-val="{{false}}"><div role="note" style="background: #000; color: #fff; border-radius: 16px; padding: 18px 20px; margin: 0 0 24px; font-size: 16px; line-height: 1.6"><sc-for list="{{b.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.ph}}" hint-placeholder-val="{{false}}"><mark class="yb-ph">{{g.tx}}</mark></sc-if></sc-for></div></sc-if>
+<sc-if value="{{b.isTable}}" hint-placeholder-val="{{false}}"><div style="overflow-x: auto; border: 1px solid #EBEBEB; border-radius: 16px; margin: 0 0 24px"><table class="legal-tbl"><thead><tr><sc-for list="{{b.head}}" as="h" hint-placeholder-count="3"><th scope="col">{{h.t}}</th></sc-for></tr></thead><tbody><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="4"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><td><sc-for list="{{c.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.ph}}" hint-placeholder-val="{{false}}"><mark class="yb-ph">{{g.tx}}</mark></sc-if></sc-for></td></sc-for></tr></sc-for></tbody></table></div></sc-if>
+</sc-for>
+<div style="margin-top: 40px; background: #F7F7F7; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div><strong style="display: block; font-size: 18px">Questions about this policy?</strong><span style="font-size: 15px; color: #4B4B4B">We answer 24x7 on WhatsApp and phone.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="https://wa.me/919884467150?text=Hi%20YBDrivers%2C%20I%20have%20a%20question%20about%20your%20policies%3A%0A%0A" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Ask on WhatsApp</a><a href="tel:+919884467150" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">Call us</a></div>
+</div>
+</article>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"doc":{"editor":"enum","options":["terms","privacy","cancellation"],"default":"terms"},"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const CO = '[Registered company name]';
+    const DOCS = {
+      terms: {
+        title: 'Terms of service',
+        lead: 'The rules for booking a YB driver to drive your own car: what we provide, what you agree to, and what happens if something goes wrong.',
+        href: 'Terms.dc.html',
+        blocks: [
+          ['h2', 'about', '1. Who we are'],
+          ['p', 'YBDrivers ("YB", "we", "us") is run by ' + CO + ', 1/7 VOC Street, OMR Main Road, Padur, Chennai 603103. [GSTIN: ___]. You can reach us 24x7 on WhatsApp or phone at +91 98844 67150, or by email at ybdriversofficial@gmail.com.'],
+          ['p', 'These terms apply whenever you book or use a YB driver, through our website, WhatsApp, phone or any other channel. By booking, you agree to them.'],
+          ['h2', 'service', '2. What we provide'],
+          ['p', 'We send a trained, verified driver to drive **your own car**. We do not supply cars and we are not a taxi service. You stay the owner and person in charge of the car for the whole trip.'],
+          ['ul', ['**Within city:** by the hour, minimum 5 hours.', '**Outstation:** one-way trips up to 250 km and round trips by the day.', '**Monthly driver:** the same driver 26 days a month, 10 or 12 hours a day.', '**Valet parking:** uniformed drivers with a supervisor for every 10 drivers, for events and venues.']],
+          ['h2', 'booking', '3. Booking and confirmation'],
+          ['p', 'A booking is confirmed when we confirm it to you on WhatsApp, SMS or a call, with the driver\'s name and the agreed fare or fare basis. The fare calculator on our website gives an estimate; the final fare is confirmed before your driver is assigned.'],
+          ['p', 'Please give us correct pickup details, timings, car type (manual or automatic, normal or luxury) and a phone number you will answer. We can\'t be responsible for delays caused by wrong details.'],
+          ['h2', 'fares', '4. Fares and payment'],
+          ['p', 'Our current prices are on the [Services & Pricing](Services.dc.html) page. In short:'],
+          ['ul', ['City trips: ₹500 for the first 5 hours (₹700 for luxury cars), then ₹100 for each extra hour or part of an hour [rounded up after 15 minutes].', 'Pickups between 10 PM and 5:30 AM add ₹100.', 'Outstation: ₹1,500 a day for round trips (₹1,800 luxury), up to 12 hours of driving a day; one-way up to 250 km ₹1,800 (₹2,000 luxury). Extra hours ₹100 each.', 'Monthly: ₹24,000 for 10 hours a day or ₹26,000 for 12 hours a day (₹28,000 and ₹30,000 for luxury cars), for 26 working days. Extra hours ₹100 each.', 'Valet: ₹600 per driver for 5 hours (₹1,000 for luxury cars), ₹700 per supervisor, ₹100 per driver for each extra hour.']],
+          ['p', 'Our fare is for the driver only. **Fuel, tolls, parking, FASTag, state permits and entry taxes are paid by you.** On outstation trips you also provide the driver\'s food, a place to sleep on overnight trips [or an allowance of ₹___ a night], and on one-way trips the driver\'s bus fare back.'],
+          ['p', 'City and outstation trips are paid at the end of the trip by UPI, card or cash. Monthly and business plans are billed by invoice with GST [payable within ___ days]. Tips are optional and go to the driver.'],
+          ['h2', 'car', '5. Your car and documents'],
+          ['p', 'You confirm that the car is legally allowed on the road and safe to drive. That means:'],
+          ['ul', ['A valid registration certificate (RC), insurance and pollution certificate (PUC) in the car. [We recommend comprehensive insurance.]', 'Working brakes, lights, tyres and wipers, and enough fuel for the trip.', 'Telling us about anything unusual: a warning light, a known fault, a modified car or a car the driver needs to know about.']],
+          ['p', 'If the car or its documents are not fit for the road, the driver may refuse to drive it. The booking then counts as cancelled by you.'],
+          ['h2', 'driver', '6. What our drivers will and won\'t do'],
+          ['p', 'Every driver follows traffic rules and drives with care. For everyone\'s safety, a driver will not:'],
+          ['ul', ['Break speed limits, jump signals or drive on the wrong side, even if asked.', 'Carry more people than the car is registered for, or carry illegal goods.', 'Drive after drinking, or drive a car whose documents are missing.', 'Drive more than 12 hours in a day on outstation trips, or skip rest breaks on long drives.', 'Leave the car unattended in an unsafe place without your permission.']],
+          ['p', 'Drivers do not smoke or drink on duty. If you are unhappy with a driver, tell us right away and we will try to send a replacement.'],
+          ['h2', 'you', '7. What we ask of you'],
+          ['ul', ['Treat the driver with respect. We have zero tolerance for abuse or harassment, and the driver may end the trip if it happens.', 'Keep your valuables with you. We are not responsible for items left in the car.', 'Agree any change in route or timing with the driver. Extra time is billed at the rates above.', 'Do not ask the driver to work for you directly outside YB [for 6 months after a trip]. [Decide whether to keep this clause.]']],
+          ['h2', 'damage', '8. Accidents, damage and fines'],
+          ['p', 'Our drivers are trained and tested, but accidents can still happen. If one does, the driver will stop safely, inform you and us, and help with photos, a police report if needed, and your insurance claim.'],
+          ['ul', ['**Insurance first.** Damage to your car or to others is claimed through your car\'s motor insurance.', '**Our share.** If our driver is found to be at fault, YB will pay [the insurance excess / up to ₹___ per incident] towards costs your insurance does not cover. [Some services offer optional trip protection; decide whether to add one.]', '**What we don\'t cover.** Damage that was already there, mechanical or electrical failure, normal wear, and damage caused by following your instructions against the driver\'s advice.', '**Report it on time.** Please report any damage to us within [24 hours] of the trip ending, with photos. Checking the car with the driver at pickup and drop helps.', '**Traffic fines.** Fines for the driver\'s own traffic offences during your booking are paid by [YB / the driver]. Fines for the car itself (documents, pollution, number plate) are the owner\'s.']],
+          ['h2', 'liability', '9. Limits of our responsibility'],
+          ['p', 'Apart from what section 8 says, YB is not responsible for indirect losses such as missed flights, meetings or events caused by traffic, weather, road closures, breakdowns or anything else outside our reasonable control. Our total responsibility for any one booking is limited to [the fare paid for that booking], except where the law does not allow such a limit.'],
+          ['h2', 'cancel', '10. Cancellations and refunds'],
+          ['p', 'See our [Cancellation & refund policy](Cancellation.dc.html) for when you can cancel free, what fees apply and how refunds work.'],
+          ['h2', 'privacy', '11. Your information'],
+          ['p', 'How we collect and use your details is explained in our [Privacy policy](Privacy.dc.html).'],
+          ['h2', 'law', '12. Changes, disputes and law'],
+          ['p', 'We may update these terms. The version on this page on the day you book applies to that booking. If you have a complaint, contact us first and we will try to resolve it within [7 days]. These terms are governed by the laws of India, and the courts in Chennai have jurisdiction.']
+        ]
+      },
+      cancellation: {
+        title: 'Cancellation & refund policy',
+        lead: 'When you can cancel for free, what a late cancellation costs, and what happens if we are late. Simple rules, so nobody is out of pocket.',
+        href: 'Cancellation.dc.html',
+        blocks: [
+          ['note', 'You can cancel or change a booking any time on WhatsApp or by calling +91 98844 67150. The time we receive your message counts as the cancellation time.'],
+          ['h2', 'summary', 'At a glance'],
+          ['table', ['Service', 'Free cancellation', 'Late cancellation or no-show'], [
+            ['Within city', 'Up to [2 hours] before pickup, or within [5 minutes] of the driver setting off', '[₹100] once the driver is on the way; [₹200] for a no-show'],
+            ['Outstation', 'Up to [12 hours] before departure', '[₹300] within 12 hours; [one day\'s fare] after the driver reports'],
+            ['Monthly driver', 'Before the start date', '[7 days\'] notice to stop; days used are billed'],
+            ['Valet / events', 'Up to [72 hours] before the event', '[25%] of the quote within 72 hours; [50%] within 24 hours or no-show']
+          ]],
+          ['h2', 'city', 'Within-city trips'],
+          ['ul', ['Cancel free up to [2 hours] before your pickup time.', 'After that, cancelling is still free until the driver sets off. Once the driver is on the way you get a [5-minute] grace period, then a [₹100] fee covers the driver\'s travel.', '**No-show:** the driver waits [30 minutes] after the pickup time. If we can\'t reach you, the booking is closed and a [₹200] fee applies.']],
+          ['h2', 'outstation', 'Outstation trips'],
+          ['ul', ['Cancel free up to [12 hours] before departure.', 'Within 12 hours of departure, a [₹300] fee applies, because the driver has kept the day free.', 'If you cancel after the driver has reported at your pickup, [one day\'s fare] applies.', 'A round trip that ends as a one-way trip is charged at the one-way rate, plus any extra hours.']],
+          ['h2', 'monthly', 'Monthly drivers'],
+          ['ul', ['Cancel free any time before the start date.', 'To stop the service, give us [7 days\'] notice. You pay for the days used, worked out on 26 working days a month.', 'If you paid in advance, the unused amount is refunded as described below.']],
+          ['h2', 'valet', 'Valet and event bookings'],
+          ['ul', ['Cancel free up to [72 hours] before the event.', 'Within 72 hours: [25%] of the quoted amount. Within 24 hours, or if the team arrives and the event is called off: [50%].', 'You can change the number of drivers up to [24 hours] before the event, subject to availability.']],
+          ['h2', 'us', 'If we cancel or are late'],
+          ['ul', ['If we can\'t provide a driver, there is no charge and any advance is refunded in full.', 'If your driver is more than [30 minutes] late against the confirmed time, you can cancel free, or wait and we will [take ₹___ off the fare].', 'If a driver doesn\'t meet our standards during a monthly plan, we replace them at no cost.']],
+          ['h2', 'refunds', 'How refunds work'],
+          ['ul', ['Most trips are paid after the trip, so usually there is nothing to refund.', 'Where you paid in advance, we start the refund within [3 working days] of confirming the cancellation, to the same UPI ID, card or account you paid from.', 'Banks usually take [5 to 7 working days] to show the money.', 'Late-cancellation fees can be paid by UPI or added to your next booking.']],
+          ['h2', 'changes', 'Changing a booking'],
+          ['p', 'You can change the time, pickup or car up to [2 hours] before pickup at no cost, if a driver is available. Once the trip has started, extra time is billed at the usual rate. In storms, floods, strikes or other events outside anyone\'s control, we will waive fees on both sides.'],
+          ['p', 'Questions? See our [Terms of service](Terms.dc.html) or [contact us](Contact.dc.html).']
+        ]
+      },
+      privacy: {
+        title: 'Privacy policy',
+        lead: 'What information we collect when you book or apply to drive, why we need it, who sees it, and the rights you have under India\'s Digital Personal Data Protection Act, 2023.',
+        href: 'Privacy.dc.html',
+        blocks: [
+          ['h2', 'who', '1. Who is responsible for your data'],
+          ['p', CO + ' ("YBDrivers", "we") decides how your personal data is used and is responsible for it. Address: 1/7 VOC Street, OMR Main Road, Padur, Chennai 603103.'],
+          ['h2', 'collect', '2. What we collect'],
+          ['ul', ['**Booking details you send us:** your name, phone number, pickup and drop locations, date and time, car type and any notes.', '**Your location, only if you ask.** When you tap "Use my current location" in the booking form, your browser shares your position so we can suggest the nearest area. It is added to the WhatsApp message you choose to send. The website itself does not store it.', '**Messages and calls:** what you send us on WhatsApp, email or phone.', '**Payment records:** the amount, date and UPI or transaction reference. We don\'t store card numbers.', '**Business enquiries:** your name, company, phone and event details.', '**Driver applicants:** name, mobile, area, experience and, if you go further, your licence, ID and police verification documents.']],
+          ['p', 'Our website has no login and sets no cookies. [If we add analytics later, we will update this policy and ask for consent where required.]'],
+          ['h2', 'use', '3. Why we use it'],
+          ['ul', ['To arrange your trip, confirm the fare and send the right driver.', 'To share your name, phone number and pickup with the driver assigned to you, only for that booking.', 'To bill you and keep accounts and GST records.', 'For safety, quality checks and handling complaints or accidents.', 'To verify drivers before they work with us.', 'To send offers or updates, only if you agree. You can say stop at any time.']],
+          ['p', 'We do not sell your personal data.'],
+          ['h2', 'share', '4. Who we share it with'],
+          ['ul', ['The driver or valet team assigned to your booking.', 'Service providers that help us run the business, such as WhatsApp (Meta) for messages, our payment providers, and [our accounting software]. They may only use your data to provide their service.', 'Your insurer or the police, if there is an accident or claim.', 'Government authorities, when the law requires it.']],
+          ['h2', 'thirdparty', '5. Services our website uses'],
+          ['p', 'This website is hosted on GitHub Pages. It loads fonts from Google Fonts, and its map loads from OpenStreetMap and cdnjs. These services see your device\'s IP address when your browser fetches their files, under their own privacy policies. Buttons that open WhatsApp, your phone or your email app hand you over to those apps.'],
+          ['h2', 'keep', '6. How long we keep it'],
+          ['ul', ['Booking and billing records: [as long as tax and GST law requires; confirm the period with your accountant].', 'WhatsApp chats and call notes: [12 months] after your last booking.', 'Applications from drivers we don\'t hire: [6 months].', 'Driver verification records: for as long as the driver works with us, plus [2 years].']],
+          ['p', 'After that we delete or anonymise the data.'],
+          ['h2', 'security', '7. How we protect it'],
+          ['p', 'Only staff who need your details to serve you can see them. Driver documents are kept [in a locked, access-controlled store]. If a data breach could affect you, we will tell you and the Data Protection Board of India as the law requires.'],
+          ['h2', 'rights', '8. Your rights'],
+          ['p', 'Under the Digital Personal Data Protection Act, 2023 and its 2025 Rules, you can:'],
+          ['ul', ['Ask for a summary of the personal data we hold about you and how we use it.', 'Ask us to correct, complete or update it.', 'Ask us to delete it, unless we must keep it by law.', 'Withdraw consent you gave us (for example, for offers). This doesn\'t affect what we already did.', 'Name someone to act for you if you are unable to.', 'Complain to our grievance officer, and then to the Data Protection Board of India if you are not satisfied.']],
+          ['p', 'To use any of these rights, message us on WhatsApp or email ybdriversofficial@gmail.com. We will reply within [30 days].'],
+          ['h2', 'grievance', '9. Grievance officer'],
+          ['p', 'Name: [Grievance officer name]. Email: [grievance email, e.g. privacy@ybdrivers.in]. Phone: +91 98844 67150. Address: 1/7 VOC Street, OMR Main Road, Padur, Chennai 603103.'],
+          ['h2', 'children', '10. Children'],
+          ['p', 'Bookings must be made by adults (18 or over). Children may travel in their family\'s car with a parent or guardian, but we do not knowingly collect data from children.'],
+          ['h2', 'updates', '11. Changes to this policy'],
+          ['p', 'We will post any change on this page with a new date. For bigger changes we will tell regular customers on WhatsApp. See also our [Terms of service](Terms.dc.html).']
+        ]
+      }
+    };
+
+    const key = DOCS[this.props.doc] ? this.props.doc : 'terms';
+    const D = DOCS[key];
+    const segs = (text) => {
+      const out = [];
+      const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\[([^\]]+)\]/g;
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) out.push({ tx: text.slice(last, m.index), plain: true });
+        if (m[1]) out.push({ tx: m[1], href: m[2], link: true });
+        else if (m[3]) out.push({ tx: m[3], bold: true });
+        else out.push({ tx: m[4], ph: true });
+        last = re.lastIndex;
+      }
+      if (last < text.length) out.push({ tx: text.slice(last), plain: true });
+      return out;
+    };
+    const blocks = D.blocks.map((b) => {
+      const t = b[0];
+      if (t === 'h2') return { isH2: true, id: b[1], text: b[2] };
+      if (t === 'p') return { isP: true, segs: segs(b[1]) };
+      if (t === 'ul') return { isUl: true, items: b[1].map((x) => ({ segs: segs(x) })) };
+      if (t === 'note') return { isNote: true, segs: segs(b[1]) };
+      if (t === 'table') return { isTable: true, head: b[1].map((h) => ({ t: h })), rows: b[2].map((r) => ({ cells: r.map((c) => ({ segs: segs(c) })) })) };
+      return {};
+    });
+    const toc = blocks.filter((b) => b.isH2).map((b) => ({ href: '#' + b.id, text: b.text.replace(/^\d+\.\s*/, '') }));
+    const others = ['terms', 'cancellation', 'privacy'].map((k) => ({
+      href: DOCS[k].href, title: DOCS[k].title, current: k === key ? 'page' : 'false',
+      style: 'display:block;padding:8px 12px;border-radius:12px;text-decoration:none;color:#000;font-size:15px;' + (k === key ? 'background:#F3F3F3;font-weight:700' : '')
+    }));
+    return { d: { title: D.title, lead: D.lead, blocks, toc }, others };
+  }
+}
+</script>
+</body>
+</html>

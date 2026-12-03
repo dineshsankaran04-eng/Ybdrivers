@@ -26,6 +26,10 @@ const PAGES = {
   'BlogVerify.dc.html': { out: 'how-we-verify-drivers.html', post: 'verify', desc: 'How YBDrivers verifies every acting driver: documents, police verification, road test, training, probation and ratings on every trip.' },
   'BlogElderly.dc.html': { out: 'elderly-parents-hospital-visits.html', post: 'elderly', desc: 'Tips for hospital visits with elderly parents in Chennai: booking a patient driver, waiting time, drop-offs and monthly plans.' },
   'BlogPongal.dc.html': { out: 'pongal-hometown-drive-tips.html', post: 'pongal', desc: 'Driving home for Pongal from Chennai: when to leave, routes south, FASTag tips and what a driver costs for a multi-day trip.' },
+  'Terms.dc.html': { draft: true, out: 'terms.html', desc: 'Terms of service for booking a YBDrivers acting driver in Chennai: fares, payment, your car, driver conduct, accidents and damage.' },
+  'Cancellation.dc.html': { draft: true, out: 'cancellation-policy.html', desc: 'YBDrivers cancellation and refund policy: free cancellation windows, late cancellation fees, no-shows, delays and refunds.' },
+  'Privacy.dc.html': { draft: true, out: 'privacy-policy.html', desc: 'How YBDrivers collects, uses and protects your personal data, and your rights under the Digital Personal Data Protection Act, 2023.' },
+  'NotFound.dc.html': { out: '404.html', noindex: true, desc: 'Page not found.' },
   'Blog.dc.html': { out: 'blog.html', desc: 'Driving guides for Chennai: acting driver prices, road trips, safety tips and hiring a monthly driver.' },
 };
 const LINKS = Object.fromEntries(Object.entries(PAGES).map(([k, v]) => [k, v.out]));
@@ -72,6 +76,22 @@ function readDC(file) {
 }
 
 const registry = {};
+// Draft pages (draft: true in PAGES) are built only with SHOW_DRAFTS=1 (staging).
+// On the live build they are skipped, and links to them are removed from every
+// template, so visitors never reach an unfinished page.
+const SHOW_DRAFTS = process.env.SHOW_DRAFTS === '1';
+const DRAFT_FILES = Object.values(PAGES).filter((p) => p.draft).map((p) => p.out); // templates are already rewritten to output names
+function stripDraftLinks(t) {
+  if (SHOW_DRAFTS) return t;
+  for (const f of DRAFT_FILES) {
+    const esc = f.replace(/\./g, '\\.');
+    // an inline "→" link (e.g. "Full policy →") is dropped entirely
+    t = t.replace(new RegExp('\\s*<a\\b[^>]*href="' + esc + '"[^>]*>[^<]*→</a>', 'g'), '');
+    // other links keep their text as plain, unlinked text
+    t = t.replace(new RegExp('<a\\b[^>]*href="' + esc + '"[^>]*>[\\s\\S]*?</a>', 'g'), '');
+  }
+  return t;
+}
 // design-system check: warn here, CI fails on it (tools/check-ds.js)
 {
   const problems = require('./check-ds.js').run(SRC);
@@ -80,6 +100,7 @@ const registry = {};
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.dc.html'));
 for (const f of files) {
   const d = readDC(f);
+  d.template = stripDraftLinks(d.template);
   registry[f.replace('.dc.html', '')] = { ...d, Component: RT.makeComponent(d.code) };
 }
 
@@ -89,6 +110,7 @@ const sitemap = [];
 const js = (o) => JSON.stringify(o).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
 
 for (const [file, page] of Object.entries(PAGES)) {
+  if (page.draft && !SHOW_DRAFTS) continue;
   const name = file.replace('.dc.html', '');
   const def = registry[name];
   const ctx = { registry, handlers: [] };
@@ -121,14 +143,16 @@ for (const [file, page] of Object.entries(PAGES)) {
   }
   if (crumbs.length > 1) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: c.u })) });
   const ldHtml = ld.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('\n');
-  sitemap.push(url);
+  if (!page.noindex) sitemap.push(url);
+  // 404.html is served at any missing address, so its links need a fixed base
+  const baseTag = page.noindex ? '<base href="' + new URL(BASE).pathname + '">\n<meta name="robots" content="noindex">\n' : '';
   const payload = Object.fromEntries(deps.map((n) => [n, { template: registry[n].template, code: registry[n].code, defaults: registry[n].defaults }]));
   for (const m of (body + def.template + def.code).matchAll(/images\/([\w.-]+\.(?:webp|svg))/g)) used.add(m[1]);
   const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${baseTag}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${def.title}</title>
 <meta name="description" content="${page.desc}">
 <meta property="og:title" content="${def.title}">

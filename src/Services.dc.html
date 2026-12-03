@@ -80,7 +80,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16p
 <div style="border: 1px solid #DDDDDD; border-radius: 12px; overflow: hidden">
 <sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #EBEBEB; font-size: 15px"><span style="color: #4B4B4B">{{r.k}}</span><strong>{{r.v}}</strong></div></sc-for>
 </div>
-<a href="https://wa.me/919884467150?text=Hi%2C%20I%27d%20like%20to%20book" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Book {{cur.short}}</a>
+<a href="{{cur.wa}}" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Book {{cur.short}}</a>
 <a href="tel:+919884467150" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">Call for a quote</a>
 <p style="margin: 0; font-size: 13px; color: #5E5E5E; text-align: center">{{cur.note}}</p>
 <a class="yb-link" href="{{cur.guideHref}}" style="display: block; text-align: center; font-size: 14px; font-weight: 600; color: #0E5C34">{{cur.guideLabel}} →</a>
@@ -171,7 +171,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16p
 <section style="padding: 72px 0">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Night trips</h3><p style="margin: 0; color: #4B4B4B">Trips between 10 PM and 5:30 AM add +₹100. That's the only extra on city trips.</p></div>
-<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Cancellation</h3><p style="margin: 0; color: #4B4B4B">Free up to [2 hours] before pickup. After that, [₹___] to cover the driver's travel.</p></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Cancellation</h3><p style="margin: 0; color: #4B4B4B">Free up to [2 hours] before pickup. After that, [₹100] once the driver is on the way. <a class="yb-link" href="Cancellation.dc.html" style="color: #0E5C34; font-weight: 600">Full policy →</a></p></div>
 <div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Payment</h3><p style="margin: 0; color: #4B4B4B">Pay after the trip by UPI, card or cash. Monthly and business plans are invoiced with GST.</p></div>
 </div>
 </section>
@@ -197,8 +197,9 @@ class Component extends DCLogic {
     }
   }
   renderVals() {
+    const WA_SVC = {"city": "Hi YBDrivers, I need a driver within Chennai.\n\nPickup area: \nDate & time: \nHow many hours (minimum 5): \nCar (manual or automatic, normal or luxury): ", "outstation": "Hi YBDrivers, I need a driver for an outstation trip.\n\nFrom: \nTo: \nOne-way or round trip: \nStart date & time: \nNumber of days: \nCar (manual or automatic, normal or luxury): ", "monthly": "Hi YBDrivers, I'm looking for a monthly driver.\n\nMy area: \nHours a day (10 or 12): \nStart date: \nCar (manual or automatic, normal or luxury): \nMainly for (office / school / family): ", "valet": "Hi YBDrivers, I need valet drivers for an event.\n\nEvent type: \nVenue: \nDate & time: \nGuest cars expected: \nNumber of drivers: "};
     const S = [
-      { img: '/_blob/1936fd934746e6e133b1ddebb3ae1535', label: 'Within city', guideHref: 'BlogCost.dc.html', guideLabel: 'Guide: what an acting driver costs in Chennai', title: 'Acting driver within Chennai', short: 'a city driver', photo: 'driver helping an elderly couple into their car',
+      { img: '/_blob/1936fd934746e6e133b1ddebb3ae1535', label: 'Within city', wa: 'https://wa.me/919884467150?text=' + encodeURIComponent(WA_SVC.city), guideHref: 'BlogCost.dc.html', guideLabel: 'Guide: what an acting driver costs in Chennai', title: 'Acting driver within Chennai', short: 'a city driver', photo: 'driver helping an elderly couple into their car',
         body: 'A verified driver for your own car, by the hour. Errands, meetings, hospital visits, weddings, airport runs or getting home safely after a night out.',
         uses: ['Airport drop & pickup', 'Hospital visits', 'Shopping & errands', 'Business meetings', 'Party nights'],
         inc: ['Verified, uniformed driver', 'Manual and automatic cars', 'Waiting time within your hours'],
@@ -206,7 +207,7 @@ class Component extends DCLogic {
         from: '₹500', unit: '/ first 5 hrs',
         rows: [{ k: 'Normal cars, 5 hrs', v: '₹500' }, { k: 'Luxury cars, 5 hrs', v: '₹700' }, { k: 'Extra hour', v: '₹100' }, { k: 'Night (10 PM–5:30 AM)', v: '+₹100' }],
         note: 'Minimum booking: 5 hours' },
-      { img: '/_blob/25444dc8fc914e1684465ad6563cf10e', label: 'Outstation', guideHref: 'BlogTirupati.dc.html', guideLabel: 'Guide: Chennai to Tirupati by car', title: 'Outstation trips in your car', short: 'an outstation driver', photo: 'car on the ECR highway',
+      { img: '/_blob/25444dc8fc914e1684465ad6563cf10e', label: 'Outstation', wa: 'https://wa.me/919884467150?text=' + encodeURIComponent(WA_SVC.outstation), guideHref: 'BlogTirupati.dc.html', guideLabel: 'Guide: Chennai to Tirupati by car', title: 'Outstation trips in your car', short: 'an outstation driver', photo: 'car on the ECR highway',
         body: 'One-way or round trips anywhere in South India. Your driver stays with you for the whole trip and handles the long drives.',
         uses: ['Bengaluru', 'Pondicherry', 'Tirupati', 'Madurai & Trichy', 'Coimbatore', 'Hometown for Pongal'],
         inc: ['Up to 12 hrs driving per day', 'Same driver, whole trip', 'Rest breaks for safety'],
@@ -214,7 +215,7 @@ class Component extends DCLogic {
         from: '₹1,500', unit: '/ day, round trip',
         rows: [{ k: 'Round trip, per day (12 hrs)', v: '₹1,500' }, { k: 'Round trip, luxury / day', v: '₹1,800' }, { k: 'One-way, up to 250 km', v: '₹1,800' }, { k: 'One-way, luxury', v: '₹2,000' }, { k: 'Extra hour', v: '₹100' }],
         note: 'One-way prices cover up to 250 km.' },
-      { img: '/_blob/426ee883b43769421d1cdc09b91c73c6', label: 'Monthly driver', guideHref: 'BlogMonthly.dc.html', guideLabel: 'Guide: hiring a monthly driver', title: 'Your own driver, every day', short: 'a monthly driver', photo: 'driver arriving at an apartment gate in the morning',
+      { img: '/_blob/426ee883b43769421d1cdc09b91c73c6', label: 'Monthly driver', wa: 'https://wa.me/919884467150?text=' + encodeURIComponent(WA_SVC.monthly), guideHref: 'BlogMonthly.dc.html', guideLabel: 'Guide: hiring a monthly driver', title: 'Your own driver, every day', short: 'a monthly driver', photo: 'driver arriving at an apartment gate in the morning',
         body: 'A dedicated, verified driver for 26 days a month. Ideal for office commutes, school runs and parents who need help getting around.',
         uses: ['Office commute', 'School runs', 'Elderly parents', 'Doctors & business owners', 'NRI families'],
         inc: ['Same driver every day', 'Free replacement on leave days', 'Monthly GST invoice'],
@@ -222,7 +223,7 @@ class Component extends DCLogic {
         from: '₹24,000', unit: '/ month',
         rows: [{ k: '10 hrs/day', v: '₹24,000' }, { k: '12 hrs/day', v: '₹26,000' }, { k: 'Luxury, 10 hrs/day', v: '₹28,000' }, { k: 'Luxury, 12 hrs/day', v: '₹30,000' }, { k: 'Extra hour', v: '₹100' }],
         note: 'Same driver every working day.' },
-      { img: '/_blob/c278e9529ed9421394d0f1fc74bf8402', label: 'Valet parking', guideHref: 'BlogValet.dc.html', guideLabel: 'Guide: wedding valet checklist', title: 'Valet teams for events', short: 'a valet team', photo: 'uniformed valet team outside a wedding hall',
+      { img: '/_blob/c278e9529ed9421394d0f1fc74bf8402', label: 'Valet parking', wa: 'https://wa.me/919884467150?text=' + encodeURIComponent(WA_SVC.valet), guideHref: 'BlogValet.dc.html', guideLabel: 'Guide: wedding valet checklist', title: 'Valet teams for events', short: 'a valet team', photo: 'uniformed valet team outside a wedding hall',
         body: 'Uniformed, trained valet drivers with a supervisor for every 10 drivers. We plan the parking flow with your venue before the event.',
         uses: ['Weddings', 'Receptions', 'Corporate events', 'Restaurants', 'Hospitals'],
         inc: ['Uniformed drivers', 'Supervisor per 10 drivers', 'Valet tokens & key control'],

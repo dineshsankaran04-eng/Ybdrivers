@@ -173,6 +173,37 @@
     });
     render(); // first pass replaces the prerendered markup with live handlers
 
+    // Real header height as a CSS variable, so the home hero can fill exactly
+    // one screen below it (the header wraps to two rows on small laptops).
+    const setHeaderH = () => {
+      const h = document.querySelector('header');
+      if (h) document.documentElement.style.setProperty('--yb-header-h', Math.round(h.getBoundingClientRect().height) + 'px');
+    };
+    setHeaderH();
+    window.addEventListener('resize', setHeaderH);
+
+    // Copy buttons: <button data-copy="text"> copies the text and shows "Copied".
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-copy]');
+      if (!btn) return;
+      const text = btn.getAttribute('data-copy');
+      const done = () => {
+        const label = btn.querySelector('.yb-copy-label');
+        btn.setAttribute('data-copied', 'true');
+        if (label) label.textContent = 'Copied';
+        clearTimeout(btn.__ybT);
+        btn.__ybT = setTimeout(() => { btn.removeAttribute('data-copied'); if (label) label.textContent = 'Copy'; }, 2000);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { window.prompt('Copy this:', text); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+
     // Mobile menu (<details class="yb-menu">): close on a tap or click outside it,
     // on Escape (focus goes back to the menu button), and after choosing a link.
     const closeMenus = (except) => {

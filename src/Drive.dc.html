@@ -24,7 +24,7 @@ input,select{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDD
 <p style="margin: 0 0 12px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Drive with YB · ஓட்டுநராக சேருங்கள்</p>
 <h1 style="font-size: 60px; font-weight: 800; line-height: 1.03; margin-bottom: 16px">Drive when you want. Earn what you deserve.</h1>
 <p style="margin: 0 0 28px; color: #08361C; font-size: 19px">Full-time or part-time, with steady work from families and businesses across Chennai. Earn up to [₹___] a month.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#apply" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Apply now</a><a href="https://wa.me/919884467150?text=I%20want%20to%20drive%20with%20YB" class="pill yb-btn yb-btn--white" style="background: #fff; color: #000">Apply on WhatsApp</a></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#apply" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Apply now</a><a href="https://wa.me/919884467150?text=Hi%20YBDrivers%2C%20I%27d%20like%20to%20drive%20with%20YB.%0A%0AName%3A%20%0AArea%20I%20live%20in%3A%20%0ADriving%20experience%20%28years%29%3A%20%0ACars%20I%20can%20drive%20%28manual%20%2F%20automatic%20%2F%20luxury%29%3A%20%0AFull-time%20or%20part-time%3A%20" class="pill yb-btn yb-btn--white" style="background: #fff; color: #000">Apply on WhatsApp</a></div>
 </div>
 <img src="/_blob/6fedbba8688caf5ced8d312f24aa7b5e" alt="YB driver looking out over a Chennai road" style="flex: 1 1 420px; min-width: 0; height: 420px; border-radius: 24px; background: #1A9E50; color: #08361C; width: 100%; object-fit: cover; display: block">
 </div>
@@ -69,14 +69,17 @@ input,select{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDD
 <div class="wrap" style="max-width: 760px">
 <h2 style="font-size: 40px; font-weight: 800; margin-bottom: 8px">Apply to drive</h2>
 <p style="margin: 0 0 28px; color: #5E5E5E">Takes 2 minutes. We'll call you back.</p>
-<form aria-label="Driver application" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Full name<input type="text"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Mobile<input type="tel" placeholder="+91"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Area you live in<input type="text" placeholder="e.g. Sholinganallur"></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Years driving<select><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Availability<select><option>Full-time</option><option>Part-time / weekends</option><option>Nights</option></select></label>
-<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Automatic cars?<select><option>Yes</option><option>No, manual only</option></select></label>
-<button type="button" class="pill yb-btn yb-btn--ink" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Submit application</button>
+<form aria-label="Driver application" novalidate style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Full name <span aria-hidden="true" style="color: #B42318">*</span><input type="text" name="name" value="{{f.name}}" onInput="{{on.name}}" required aria-required="true"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Mobile <span aria-hidden="true" style="color: #B42318">*</span><input type="tel" name="phone" value="{{f.phone}}" onInput="{{on.phone}}" placeholder="+91" required aria-required="true"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Area you live in <span aria-hidden="true" style="color: #B42318">*</span><input type="text" name="area" value="{{f.area}}" onInput="{{on.area}}" placeholder="e.g. Sholinganallur" required aria-required="true"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Years driving<select name="years" onChange="{{on.years}}"><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Availability<select name="avail" onChange="{{on.avail}}"><option>Full-time</option><option>Part-time / weekends</option><option>Nights</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Automatic cars?<select name="auto" onChange="{{on.auto}}"><option>Yes</option><option>No, manual only</option></select></label>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" style="grid-column: 1 / -1; margin: 0; font-size: 14px; font-weight: 600; color: #B42318">{{err}}</p></sc-if>
+<button type="button" onClick="{{submit}}" class="pill yb-btn yb-btn--ink" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Send application on WhatsApp</button>
+<p style="grid-column: 1 / -1; margin: -4px 0 0; font-size: 13px; color: #5E5E5E">Keep your licence, Aadhaar and a photo ready. We’ll call you to book a road test. <span aria-hidden="true" style="color: #B42318">*</span> Required.</p>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div role="status" style="grid-column: 1 / -1; background: #EAFBF1; border: 1px solid #D6F2E0; border-radius: 16px; padding: 16px 18px; color: #08361C; font-size: 15px; line-height: 1.55"><strong style="display: block; margin-bottom: 4px">WhatsApp is ready with your application. Just tap Send.</strong>Didn’t open? <a class="yb-link" href="{{waUrl}}" target="_blank" rel="noopener" style="color: #0E5C34; font-weight: 600">Open WhatsApp</a> or <a class="yb-link" href="{{mailUrl}}" style="color: #0E5C34; font-weight: 600">send it by email</a>.</div></sc-if>
 </form>
 </div>
 </section>
@@ -87,14 +90,37 @@ input,select{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDD
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {
+    const DEF = { name: '', phone: '', area: '', years: '3–5 years', avail: 'Full-time', auto: 'Yes' };
+    const REQ = ['name', 'phone', 'area'];
+    const NAMES = { name: 'full name', phone: 'mobile', area: 'area' };
+    const SUBJECT = 'Driver application';
+    const BUILD = (f) => ['Hi YBDrivers, I\'d like to drive with YB.', '', 'Name: ' + f.name, 'Mobile: ' + f.phone, 'Area: ' + f.area, 'Driving experience: ' + f.years, 'Availability: ' + f.avail, 'Can drive automatic cars: ' + f.auto, '', '(Sent from the YBDrivers website)'];
+
+    const S = this.state || {};
+    const f = Object.assign({}, DEF, S.f || {});
+    const on = {};
+    Object.keys(DEF).forEach((k) => { on[k] = (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '', sent: false }); });
+    const digits = (v) => String(v || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0(?=\d{10}$)/, '');
+    const lines = BUILD(f);
+    const text = lines.join('\n');
+    const waUrl = 'https://wa.me/919884467150?text=' + encodeURIComponent(text);
+    const mailUrl = 'mailto:ybdriversofficial@gmail.com?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(text);
+    const submit = () => {
+      const miss = REQ.filter((k) => !String(f[k] || '').trim());
+      if (miss.length) { this.setState({ err: 'Please fill in: ' + miss.map((k) => NAMES[k]).join(', ') + '.', sent: false }); return; }
+      if (digits(f.phone).length !== 10) { this.setState({ err: 'Please enter a 10-digit mobile number.', sent: false }); return; }
+      this.setState({ err: '', sent: true });
+      if (typeof window !== 'undefined') { const w = window.open(waUrl, '_blank', 'noopener'); if (!w) window.location.href = waUrl; }
+    };
+    const FORM = { f, on, submit, err: S.err || '', sent: !!S.sent, waUrl, mailUrl };
+    return Object.assign(FORM, {
       perks: [
         { t: 'Weekly payouts', b: 'Paid every week, straight to your bank or UPI.' },
         { t: 'Steady work', b: 'Monthly clients and business contracts mean fewer empty days.' },
         { t: 'Your schedule', b: 'Choose full-time, part-time, weekends or nights.' },
         { t: 'Respect & support', b: 'A coordinator to call on every trip, and customers rated too.' }
       ]
-    };
+    });
   }
 }
 </script>
