@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YB for Business — YBDrivers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDDD;border-radius:12px;padding:10px 14px;width:100%;box-sizing:border-box;background:#fff;color:#000}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="business" hint-size="100%,88px"></dc-import></div>
+
+<section style="padding: 64px 0 72px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 12px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5E5E">YB for Business</p>
+<h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 16px">Reliable drivers and valet teams for your business</h1>
+<p style="margin: 0 0 28px; color: #4B4B4B; font-size: 19px">One partner for event valet, patient transport, vehicle movement and executive drivers, with monthly billing and GST invoices.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#quote" class="pill" style="background: #000; color: #fff">Get a quote</a><a href="tel:+919884467150" class="pill" style="background: #F3F3F3; color: #000">Talk to us</a></div>
+</div>
+<img src="/_blob/190a3e73c5ccc7c3a9ba9342f1e1f270" alt="YB valet team and supervisor at a venue entrance" style="flex: 1 1 420px; min-width: 0; height: 420px; border-radius: 24px; width: 100%; object-fit: cover; display: block">
+</div>
+</section>
+
+<section style="background: #F7F7F7; padding: 80px 0">
+<div class="wrap">
+<h2 style="font-size: 40px; font-weight: 800; margin-bottom: 32px">Who we work with</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="6">
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column">
+<sc-if value="{{s.has}}" hint-placeholder-val="{{true}}"><img src="{{s.img}}" alt="{{s.t}}" style="height: 150px; width: 100%; object-fit: cover; display: block"></sc-if><sc-if value="{{s.none}}" hint-placeholder-val="{{false}}"><div class="photo" style="height: 150px">[Photo: {{s.photo}}]</div></sc-if>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 20px; font-weight: 800">{{s.t}}</h3>
+<p style="margin: 0; color: #4B4B4B; font-size: 15px">{{s.b}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0">
+<div class="wrap">
+<h2 style="font-size: 40px; font-weight: 800; margin-bottom: 32px">Why businesses choose YB</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div><div style="font-family: Manrope, Inter, sans-serif; font-size: 44px; font-weight: 800">1</div><h3 style="font-size: 19px; font-weight: 800; margin-bottom: 6px">Point of contact</h3><p style="margin: 0; color: #4B4B4B">A dedicated coordinator who knows your venue and your people.</p></div>
+<div><div style="font-family: Manrope, Inter, sans-serif; font-size: 44px; font-weight: 800">1:10</div><h3 style="font-size: 19px; font-weight: 800; margin-bottom: 6px">Supervisor ratio</h3><p style="margin: 0; color: #4B4B4B">Every 10 valet drivers come with an on-site supervisor.</p></div>
+<div><div style="font-family: Manrope, Inter, sans-serif; font-size: 44px; font-weight: 800">GST</div><h3 style="font-size: 19px; font-weight: 800; margin-bottom: 6px">Clean billing</h3><p style="margin: 0; color: #4B4B4B">Monthly invoices with GST, and agreed rates in writing.</p></div>
+<div><div style="font-family: Manrope, Inter, sans-serif; font-size: 44px; font-weight: 800">24×7</div><h3 style="font-size: 19px; font-weight: 800; margin-bottom: 6px">On call</h3><p style="margin: 0; color: #4B4B4B">Reach us any time, including on the day of your event.</p></div>
+</div>
+</div>
+</section>
+
+<section id="quote" style="background: #000; color: #fff; padding: 80px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 14px">Get a quote in one working day</h2>
+<p style="margin: 0 0 20px; color: #BDBDBD; font-size: 17px">Tell us what you need. We'll reply with a clear price and, for events, a short plan for the parking flow.</p>
+<p style="margin: 0 0 12px; color: #BDBDBD">Planning a wedding? Read our <a href="BlogValet.dc.html" style="color: #53FD97; font-weight: 600">valet parking checklist for wedding halls</a>.</p>
+<p style="margin: 0; color: #BDBDBD">Prefer to talk? <a href="tel:+919884467150" style="color: #53FD97; font-weight: 600">+91 98844 67150</a></p>
+</div>
+<form aria-label="Business quote" style="flex: 1 1 520px; min-width: 0; background: #fff; color: #000; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Your name<input type="text"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Company / venue<input type="text"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Phone<input type="tel" placeholder="+91"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Need<select><option>Event / wedding valet</option><option>Hospital patient transport</option><option>Dealer test drives / service pickup</option><option>Executive drivers</option><option>Vehicle movement</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date(s)<input type="text" placeholder="e.g. 18 Jan or ongoing"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Drivers needed<input type="number" min="1" placeholder="e.g. 10"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">Anything else<textarea rows="3"></textarea></label>
+<button type="button" class="pill" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Request quote</button>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const SIMG = {"Wedding halls & venues": "/_blob/39c302ca70f592d34d67ed4f1b9967fd", "Event planners": "/_blob/efa02789566e5c7ee5d8cfc2fac8f00c", "Hospitals": "/_blob/5478b81a3b1bcbf2e6656b679738c791"};
+    const segs = [
+        { t: 'Wedding halls & venues', b: 'Uniformed valet teams with a supervisor, planned with your venue before the day.', photo: 'kalyana mandapam entrance' },
+        { t: 'Event planners', b: 'Scalable teams for receptions, concerts and corporate events, booked at short notice.', photo: 'evening event drop-off' },
+        { t: 'Hospitals', b: 'Patient pick-up and drop in the patient’s own car, plus valet at busy entrances.', photo: 'hospital entrance on OMR' },
+        { t: 'Car dealers & service centres', b: 'Doorstep test drives, service pick-up and drop, and new-car delivery.', photo: 'dealer handing over keys' },
+        { t: 'Hotels & restaurants', b: 'Guest valet and drivers on request for guests’ own cars.', photo: 'hotel porte-cochère' },
+        { t: 'Corporates & IT parks', b: 'On-call drivers for senior staff and visiting executives.', photo: 'IT park on OMR' }
+    ];
+    return { segs: segs.map(x => ({ ...x, img: SIMG[x.t] || '', has: !!SIMG[x.t], none: !SIMG[x.t] })) };
+  }
+}
+</script>
+</body>
+</html>

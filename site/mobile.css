@@ -1,0 +1,97 @@
+/* YBDrivers: phone and tablet layout. Loaded after each page's own styles. */
+img{max-width:100%}
+.yb-menu summary::-webkit-details-marker{display:none}
+.yb-book button,.yb-book a,.yb-menu summary{-webkit-tap-highlight-color:transparent}
+
+@media (max-width: 900px){
+  .yb-nav{display:none!important}
+  .yb-call{display:none!important}
+  .yb-menu{display:block!important}
+  header > div{flex-wrap:nowrap!important;gap:10px!important;padding-top:10px!important;padding-bottom:10px!important}
+  header img[alt="YBDrivers"]{height:38px!important}
+}
+
+/* stats band: 2 x 2 below 1000px */
+@media (max-width: 1000px){
+  .yb-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .yb-stat:nth-child(3){border-left:0!important}
+  .yb-stat:nth-child(n+3){border-top:2px dashed #2E2E2E}
+}
+
+@media (max-width: 760px){
+  .yb-reviews{grid-template-columns:1fr!important}
+}
+@media (max-width: 480px){
+  .yb-book{padding:12px!important}
+  .yb-book-grid{grid-template-columns:1fr!important}
+  .yb-book-grid > *{grid-column:1 / -1!important}
+}
+
+
+@media (max-width: 600px){
+  h1{font-size:40px!important;line-height:1.08!important}
+  h2{font-size:30px!important;line-height:1.15!important}
+  h3{line-height:1.25!important}
+
+  /* tighter vertical rhythm */
+  section[style*="padding: 88px 0"],section[style*="padding: 96px 0"],section[style*="padding: 80px 0"]{padding-top:56px!important;padding-bottom:56px!important}
+  section[style*="padding: 72px 0"],section[style*="padding: 64px 0"]{padding-top:44px!important;padding-bottom:44px!important}
+  section[style*="padding: 0 0 88px"],section[style*="padding: 0 0 96px"],section[style*="padding: 0 0 72px"]{padding-bottom:56px!important}
+  [style*="padding: 40px;"],[style*="padding: 32px;"]{padding:24px!important}
+
+  /* blog article */
+  article img{height:240px!important}
+  article h1{font-size:34px!important}
+
+  /* home hero */
+  .m-hero-img{height:340px!important}
+
+  /* stats band */
+  .yb-stat{padding:22px 18px!important;gap:8px!important}
+  .yb-stat [style*="font-size: 44px"]{font-size:32px!important}
+  .yb-stat [style*="font-size: 15px"]{font-size:13px!important}
+
+  /* testimonials */
+  .yb-review{padding:24px!important;min-height:0!important}
+  .yb-review blockquote{font-size:17px!important}
+
+  /* map: dots on a phone, the chosen area gets its label */
+  .m-map{height:440px!important}
+  .m-pin{min-width:34px;min-height:34px!important;padding:0 10px!important;justify-content:center}
+  .m-pin .m-pin-label{display:none}
+  .m-pin[aria-pressed="true"] .m-pin-label{display:inline}
+  .m-legend{bottom:auto!important;top:10px!important;left:10px!important;padding:8px 10px!important}
+
+  /* price card is not sticky on a phone */
+  aside{position:static!important;max-width:none!important}
+
+  /* bigger tap targets in the footer */
+  footer a{display:inline-block;padding:7px 0}
+
+  /* sticky booking bar */
+  .yb-mbar{display:flex!important;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #EBEBEB;backdrop-filter:blur(8px)}
+  body{padding-bottom:76px}
+  html{scroll-padding-top:76px;scroll-padding-bottom:96px}
+}
+
+/* Locations page hero: spacing per screen size */
+@media (max-width: 1000px){
+  section.loc-hero{padding-top:56px!important;padding-bottom:64px!important}
+  .loc-head{margin-bottom:36px!important}
+  .loc-title{font-size:44px!important}
+  .loc-grid{gap:20px!important}
+  .loc-mapcard .m-map{height:480px!important}
+}
+@media (max-width: 600px){
+  section.loc-hero{padding-top:36px!important;padding-bottom:40px!important}
+  .loc-wrap{padding-left:14px!important;padding-right:14px!important}
+  .loc-head{margin-bottom:24px!important;padding:0 6px}
+  .loc-title{font-size:32px!important;line-height:1.2!important}
+  .loc-badge{padding:0 12px 4px!important;border-radius:12px!important;margin-top:4px}
+  .loc-head p{font-size:16px!important;margin-top:12px!important}
+  .loc-grid{gap:14px!important}
+  .loc-mapcard{padding:8px!important;border-radius:22px!important}
+  .loc-mapcard .m-map{height:420px!important;border-radius:16px!important}
+  .loc-detail{border-radius:22px!important}
+  .loc-detail-body{padding:20px!important;gap:12px!important}
+}

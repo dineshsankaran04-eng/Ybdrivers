@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact &amp; FAQ — YBDrivers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="contact" hint-size="100%,88px"></dc-import></div>
+
+<section style="padding: 64px 0">
+<div class="wrap">
+<h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 12px">Talk to a real person</h1>
+<p style="margin: 0 0 40px; color: #5E5E5E; font-size: 19px">We're available 24×7. WhatsApp is the fastest way to book.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="https://wa.me/919884467150?text=Hi%20YBDrivers" class="card" style="padding: 28px; text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 8px; background: #000; color: #fff">
+<span style="font-size: 13px; font-weight: 700; color: #53FD97">FASTEST</span><h2 style="font-size: 24px; font-weight: 800">WhatsApp</h2><span style="color: #BDBDBD">Book, get fares and live updates</span><span style="margin-top: 8px; font-weight: 600">+91 98844 67150 →</span></a>
+<a href="tel:+919884467150" class="card" style="padding: 28px; text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #5E5E5E">24×7</span><h2 style="font-size: 24px; font-weight: 800">Call us</h2><span style="color: #5E5E5E">For urgent bookings and support</span><span style="margin-top: 8px; font-weight: 600">+91 98844 67150 →</span></a>
+<a href="mailto:ybdriversofficial@gmail.com" class="card" style="padding: 28px; text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #5E5E5E">BUSINESS &amp; BILLING</span><h2 style="font-size: 24px; font-weight: 800">Email</h2><span style="color: #5E5E5E">For business enquiries and billing</span><span style="margin-top: 8px; font-weight: 600">ybdriversofficial@gmail.com →</span></a>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 72px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px">
+<img src="/_blob/f3a92dfca7c92976e7b8321a2c4a5ab2" alt="YBDrivers office in Padur, OMR" style="flex: 1 1 520px; min-width: 0; height: 320px; border-radius: 20px; width: 100%; object-fit: cover; display: block">
+<div style="flex: 1 1 320px; min-width: 0; background: #F3F3F3; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="font-size: 24px; font-weight: 800">Our office</h2>
+<p style="margin: 0; color: #4B4B4B">1/7 VOC Street, OMR Main Road, Padur, Chennai 603103</p>
+<p style="margin: 0; color: #4B4B4B">Bookings: 24×7 on WhatsApp and phone</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=1%2F7+VOC+Street%2C+OMR+Main+Road%2C+Padur%2C+Chennai+603103" class="pill" style="background: #000; color: #fff; align-self: flex-start; margin-top: auto">Get directions</a>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: #F7F7F7; padding: 80px 0">
+<div class="wrap" style="max-width: 880px">
+<h2 style="font-size: 40px; font-weight: 800; margin-bottom: 20px">Frequently asked questions</h2>
+<div role="tablist" aria-label="FAQ topics" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<div class="card" style="padding: 0 24px">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+<div style="border-bottom: 1px solid #EBEBEB">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; padding: 16px 0; font: inherit; font-weight: 600; font-size: 17px; color: #000; text-align: left; cursor: pointer">{{f.q}}<span aria-hidden="true" style="font-size: 22px">{{f.icon}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 20px; color: #4B4B4B">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 0, open: 0 }; }
+  renderVals() {
+    const C = [
+      ['Booking', [
+        ['How do I book a driver?', 'WhatsApp or call +91 98844 67150, or use the booking bar on our home page. Share pickup area, time, service and car type.'],
+        ['How quickly can a driver reach me?', 'In our high-demand areas (T. Nagar, Nungambakkam, Anna Nagar, OMR, Velachery, Mylapore and Besant Nagar) usually 20–30 minutes. For other areas and outstation trips, please book ahead.'],
+        ['Can I ask for the same driver again?', 'Yes. Tell us your preferred driver when booking and we’ll send them whenever they’re available.']
+      ]],
+      ['Pricing & payment', [
+        ['How much does an acting driver cost?', 'City trips start at ₹500 for the first 5 hours (₹700 for luxury cars), plus ₹100 per extra hour and +₹100 for night trips. We confirm the full fare before your driver is assigned.'],
+        ['What is not included?', 'Fuel, tolls and parking are paid by you. On outstation trips the driver\u2019s food is extra, plus their bus fare back on one-way trips, and a place to stay on overnight round trips.'],
+        ['How do I pay?', 'After the trip, by UPI, card or cash. Monthly and business plans get a GST invoice.'],
+        ['Can I cancel?', 'Free up to [2 hours] before pickup. After that, [₹___].']
+      ]],
+      ['Safety', [
+        ['How are drivers verified?', 'Documents, police verification, a road test and training, plus ratings after every trip.'],
+        ['What if my car is damaged?', 'Tell us right away. [Describe your damage policy and insurance cover.]'],
+        ['Can my family track the trip?', 'Yes. Share the driver’s details and live location with family from WhatsApp.']
+      ]],
+      ['Drivers', [
+        ['How do I join as a driver?', 'Apply on the Drive with us page or on WhatsApp. We’ll call you back.'],
+        ['When do drivers get paid?', 'Every week, straight to your bank account or UPI.']
+      ]]
+    ];
+    const cat = this.state.cat;
+    const cats = C.map(([label], i) => ({ label, on: i === cat, pick: () => this.setState({ cat: i, open: 0 }),
+      style: 'min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (i === cat ? 'background:#000;color:#fff;border:1px solid #000' : 'background:#fff;color:#000;border:1px solid #DDDDDD') }));
+    const faqs = C[cat][1].map(([q, a], i) => { const open = this.state.open === i; return { q, a, open, icon: open ? '−' : '+', toggle: () => this.setState({ open: open ? -1 : i }) }; });
+    return { cats, faqs };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drive with YB — YBDrivers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+input,select{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDDD;border-radius:12px;padding:0 14px;width:100%;box-sizing:border-box;background:#fff;color:#000}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="drive" hint-size="100%,88px"></dc-import></div>
+
+<section style="background: #53FD97; padding: 72px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 12px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Drive with YB · ஓட்டுநராக சேருங்கள்</p>
+<h1 style="font-size: 60px; font-weight: 800; line-height: 1.03; margin-bottom: 16px">Drive when you want. Earn what you deserve.</h1>
+<p style="margin: 0 0 28px; color: #08361C; font-size: 19px">Full-time or part-time, with steady work from families and businesses across Chennai. Earn up to [₹___] a month.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#apply" class="pill" style="background: #000; color: #fff">Apply now</a><a href="https://wa.me/919884467150?text=I%20want%20to%20drive%20with%20YB" class="pill" style="background: #fff; color: #000">Apply on WhatsApp</a></div>
+</div>
+<img src="/_blob/6fedbba8688caf5ced8d312f24aa7b5e" alt="YB driver looking out over a Chennai road" style="flex: 1 1 420px; min-width: 0; height: 420px; border-radius: 24px; background: #2BB86A; color: #08361C; width: 100%; object-fit: cover; display: block">
+</div>
+</section>
+
+<section style="padding: 80px 0">
+<div class="wrap">
+<h2 style="font-size: 40px; font-weight: 800; margin-bottom: 32px">Why drivers choose YB</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{perks}}" as="p" hint-placeholder-count="4">
+<div style="background: #F3F3F3; border-radius: 16px; padding: 24px"><h3 style="font-size: 20px; font-weight: 800; margin-bottom: 6px">{{p.t}}</h3><p style="margin: 0; color: #4B4B4B; font-size: 15px">{{p.b}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #F7F7F7; padding: 80px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 20px">What you need</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
+<li>Valid LMV driving licence</li>
+<li>Aadhaar and address proof</li>
+<li>Comfortable with manual and automatic cars</li>
+<li>Smartphone with WhatsApp</li>
+<li>Willing to complete police verification</li>
+</ul>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 20px">How joining works</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 14px"><strong style="font-family: Manrope, Inter, sans-serif; font-size: 20px">1</strong><span>Apply online or on WhatsApp</span></li>
+<li style="display: flex; gap: 14px"><strong style="font-family: Manrope, Inter, sans-serif; font-size: 20px">2</strong><span>Document check and short interview at our Padur office</span></li>
+<li style="display: flex; gap: 14px"><strong style="font-family: Manrope, Inter, sans-serif; font-size: 20px">3</strong><span>Road test and training</span></li>
+<li style="display: flex; gap: 14px"><strong style="font-family: Manrope, Inter, sans-serif; font-size: 20px">4</strong><span>Police verification, uniform and ID card, then your first trip</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="apply" style="padding: 80px 0">
+<div class="wrap" style="max-width: 760px">
+<h2 style="font-size: 40px; font-weight: 800; margin-bottom: 8px">Apply to drive</h2>
+<p style="margin: 0 0 28px; color: #5E5E5E">Takes 2 minutes. We'll call you back.</p>
+<form aria-label="Driver application" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Full name<input type="text"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Mobile<input type="tel" placeholder="+91"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Area you live in<input type="text" placeholder="e.g. Sholinganallur"></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Years driving<select><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Availability<select><option>Full-time</option><option>Part-time / weekends</option><option>Nights</option></select></label>
+<label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Automatic cars?<select><option>Yes</option><option>No, manual only</option></select></label>
+<button type="button" class="pill" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Submit application</button>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      perks: [
+        { t: 'Weekly payouts', b: 'Paid every week, straight to your bank or UPI.' },
+        { t: 'Steady work', b: 'Monthly clients and business contracts mean fewer empty days.' },
+        { t: 'Your schedule', b: 'Choose full-time, part-time, weekends or nights.' },
+        { t: 'Respect & support', b: 'A coordinator to call on every trip, and customers rated too.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

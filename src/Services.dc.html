@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services &amp; Pricing — YBDrivers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #EBEBEB;font-size:15px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="services" hint-size="100%,88px"></dc-import></div>
+
+<section style="padding: 64px 0 32px">
+<div class="wrap">
+<h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 14px">Services &amp; pricing</h1>
+<p style="margin: 0; color: #5E5E5E; font-size: 19px; max-width: 640px">Every price is published. Your fare is confirmed on WhatsApp before a driver is assigned, so there are no surprises at the end of the trip.</p>
+</div>
+</section>
+
+<!-- Service tabs -->
+<section style="padding: 0 0 72px">
+<div class="wrap">
+<span id="city" style="position: relative; top: -96px; display: block"></span><span id="outstation" style="position: relative; top: -96px; display: block"></span><span id="monthly" style="position: relative; top: -96px; display: block"></span><span id="valet" style="position: relative; top: -96px; display: block"></span>
+<div role="tablist" aria-label="Services" style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #EBEBEB; margin-bottom: 40px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<img src="{{cur.img}}" alt="{{cur.photo}}" style="height: 320px; border-radius: 20px; width: 100%; object-fit: cover; display: block">
+<div>
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 10px">{{cur.title}}</h2>
+<p style="margin: 0; color: #4B4B4B; font-size: 18px">{{cur.body}}</p>
+</div>
+<div>
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px">Great for</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{cur.uses}}" as="u" hint-placeholder-count="5"><span style="padding: 8px 14px; border-radius: 999px; background: #F3F3F3; font-size: 14px; font-weight: 500">{{u}}</span></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #F3F3F3; border-radius: 16px; padding: 20px">
+<h3 style="font-size: 16px; font-weight: 800; margin-bottom: 10px">Included</h3>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px"><sc-for list="{{cur.inc}}" as="i" hint-placeholder-count="3"><li>{{i}}</li></sc-for></ul>
+</div>
+<div style="background: #F3F3F3; border-radius: 16px; padding: 20px">
+<h3 style="font-size: 16px; font-weight: 800; margin-bottom: 10px">Paid by you</h3>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px"><sc-for list="{{cur.exc}}" as="i" hint-placeholder-count="3"><li>{{i}}</li></sc-for></ul>
+</div>
+</div>
+</div>
+
+<!-- Price card -->
+<aside class="card" style="flex: 1 1 360px; max-width: 440px; padding: 28px; position: sticky; top: 112px; display: flex; flex-direction: column; gap: 16px">
+<div><span style="font-family: Manrope, Inter, sans-serif; font-size: 36px; font-weight: 800">{{cur.from}}</span> <span style="color: #5E5E5E">{{cur.unit}}</span></div>
+<div style="border: 1px solid #DDDDDD; border-radius: 12px; overflow: hidden">
+<sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #EBEBEB; font-size: 15px"><span style="color: #4B4B4B">{{r.k}}</span><strong>{{r.v}}</strong></div></sc-for>
+</div>
+<a href="https://wa.me/919884467150?text=Hi%2C%20I%27d%20like%20to%20book" class="pill" style="background: #000; color: #fff">Book {{cur.short}}</a>
+<a href="tel:+919884467150" class="pill" style="background: #F3F3F3; color: #000">Call for a quote</a>
+<p style="margin: 0; font-size: 13px; color: #5E5E5E; text-align: center">{{cur.note}}</p>
+<a href="{{cur.guideHref}}" style="display: block; text-align: center; font-size: 14px; font-weight: 600; color: #0E5C34">{{cur.guideLabel}} →</a>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- Comparison -->
+<section style="background: #F7F7F7; padding: 72px 0">
+<div class="wrap">
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 24px">Which service is right for you?</h2>
+<div class="card" style="overflow-x: auto">
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Within city</th><th scope="col">Outstation</th><th scope="col">Monthly driver</th><th scope="col">Valet</th></tr></thead>
+<tbody>
+<tr><th scope="row">Best for</th><td>A few hours to a full day</td><td>Trips outside Chennai</td><td>Daily commute, family</td><td>Weddings and events</td></tr>
+<tr><th scope="row">Billed</th><td>By hours</td><td>Per day or one-way</td><td>Per month</td><td>Per driver, per event</td></tr>
+<tr><th scope="row">Book ahead</th><td>20–30 min in high-demand areas</td><td>Book in advance</td><td>Book in advance</td><td>Book in advance</td></tr>
+<tr><th scope="row">Same driver</th><td>On request</td><td>Yes, whole trip</td><td>Yes, every day</td><td>Supervised team</td></tr>
+<tr><th scope="row">Starts from</th><td><strong>₹500</strong> / 5 hrs</td><td><strong>₹1,500</strong> / day</td><td><strong>₹24,000</strong> / month</td><td><strong>₹600</strong> / driver</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Policies -->
+<section style="padding: 72px 0">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Night trips</h3><p style="margin: 0; color: #4B4B4B">Trips between 10 PM and 5:30 AM add +₹100. That's the only extra on city trips.</p></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Cancellation</h3><p style="margin: 0; color: #4B4B4B">Free up to [2 hours] before pickup. After that, [₹___] to cover the driver's travel.</p></div>
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 24px"><h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px">Payment</h3><p style="margin: 0; color: #4B4B4B">Pay after the trip by UPI, card or cash. Monthly and business plans are invoiced with GST.</p></div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const TABS = ['city', 'outstation', 'monthly', 'valet'];
+    const fromHash = () => {
+      const h = typeof window !== 'undefined' ? (window.location.hash || '').slice(1) : '';
+      return Math.max(0, TABS.indexOf(h));
+    };
+    this.state = { i: fromHash() };
+    if (typeof window !== 'undefined') {
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash.slice(1);
+        if (TABS.indexOf(h) >= 0) this.setState({ i: TABS.indexOf(h) });
+      });
+    }
+  }
+  renderVals() {
+    const S = [
+      { img: '/_blob/1936fd934746e6e133b1ddebb3ae1535', label: 'Within city', guideHref: 'BlogCost.dc.html', guideLabel: 'Guide: what an acting driver costs in Chennai', title: 'Acting driver within Chennai', short: 'a city driver', photo: 'driver helping an elderly couple into their car',
+        body: 'A verified driver for your own car, by the hour. Errands, meetings, hospital visits, weddings, airport runs or getting home safely after a night out.',
+        uses: ['Airport drop & pickup', 'Hospital visits', 'Shopping & errands', 'Business meetings', 'Party nights'],
+        inc: ['Verified, uniformed driver', 'Manual and automatic cars', 'Waiting time within your hours'],
+        exc: ['Fuel', 'Tolls and parking', 'Night charge +₹100 (10 PM–5:30 AM)'],
+        from: '₹500', unit: '/ first 5 hrs',
+        rows: [{ k: 'Normal cars, 5 hrs', v: '₹500' }, { k: 'Luxury cars, 5 hrs', v: '₹700' }, { k: 'Extra hour', v: '₹100' }, { k: 'Night (10 PM–5:30 AM)', v: '+₹100' }],
+        note: 'Minimum booking: 5 hours' },
+      { img: '/_blob/25444dc8fc914e1684465ad6563cf10e', label: 'Outstation', guideHref: 'BlogTirupati.dc.html', guideLabel: 'Guide: Chennai to Tirupati by car', title: 'Outstation trips in your car', short: 'an outstation driver', photo: 'car on the ECR highway',
+        body: 'One-way or round trips anywhere in South India. Your driver stays with you for the whole trip and handles the long drives.',
+        uses: ['Bengaluru', 'Pondicherry', 'Tirupati', 'Madurai & Trichy', 'Coimbatore', 'Hometown for Pongal'],
+        inc: ['Up to 12 hrs driving per day', 'Same driver, whole trip', 'Rest breaks for safety'],
+        exc: ['Fuel, tolls, parking & permits', 'Driver\u2019s food', 'Driver\u2019s bus fare back (one-way)', 'Driver\u2019s stay (overnight trips)'],
+        from: '₹1,500', unit: '/ day, round trip',
+        rows: [{ k: 'Round trip, per day (12 hrs)', v: '₹1,500' }, { k: 'Round trip, luxury / day', v: '₹1,800' }, { k: 'One-way, up to 250 km', v: '₹1,800' }, { k: 'One-way, luxury', v: '₹2,000' }, { k: 'Extra hour', v: '₹100' }],
+        note: 'One-way prices cover up to 250 km.' },
+      { img: '/_blob/426ee883b43769421d1cdc09b91c73c6', label: 'Monthly driver', guideHref: 'BlogMonthly.dc.html', guideLabel: 'Guide: hiring a monthly driver', title: 'Your own driver, every day', short: 'a monthly driver', photo: 'driver arriving at an apartment gate in the morning',
+        body: 'A dedicated, verified driver for 26 days a month. Ideal for office commutes, school runs and parents who need help getting around.',
+        uses: ['Office commute', 'School runs', 'Elderly parents', 'Doctors & business owners', 'NRI families'],
+        inc: ['Same driver every day', 'Free replacement on leave days', 'Monthly GST invoice'],
+        exc: ['Fuel, tolls and parking', 'Hours beyond your plan', 'Outstation days (billed separately)'],
+        from: '₹24,000', unit: '/ month',
+        rows: [{ k: '10 hrs/day', v: '₹24,000' }, { k: '12 hrs/day', v: '₹26,000' }, { k: 'Luxury, 10 hrs/day', v: '₹28,000' }, { k: 'Luxury, 12 hrs/day', v: '₹30,000' }, { k: 'Extra hour', v: '₹100' }],
+        note: 'Same driver every working day.' },
+      { img: '/_blob/c278e9529ed9421394d0f1fc74bf8402', label: 'Valet parking', guideHref: 'BlogValet.dc.html', guideLabel: 'Guide: wedding valet checklist', title: 'Valet teams for events', short: 'a valet team', photo: 'uniformed valet team outside a wedding hall',
+        body: 'Uniformed, trained valet drivers with a supervisor for every 10 drivers. We plan the parking flow with your venue before the event.',
+        uses: ['Weddings', 'Receptions', 'Corporate events', 'Restaurants', 'Hospitals'],
+        inc: ['Uniformed drivers', 'Supervisor per 10 drivers', 'Valet tokens & key control'],
+        exc: ['Parking space', 'Hours beyond the booking', 'Venue permits, if any'],
+        from: '₹600', unit: '/ driver',
+        rows: [{ k: 'Per driver, 5 hrs', v: '₹600' }, { k: 'Per driver, luxury cars', v: '₹1,000' }, { k: 'Supervisor (1 per 10)', v: '₹700' }, { k: 'Extra hour, per driver', v: '₹100' }],
+        note: 'Minimum booking: 5 hours.' }
+    ];
+    const i = this.state.i;
+    const tabs = S.map((s, k) => ({
+      label: s.label, on: k === i, pick: () => this.setState({ i: k }),
+      style: 'background:none;border:0;border-bottom:3px solid ' + (k === i ? '#000' : 'transparent') + ';min-height:52px;padding:0 16px;font:inherit;font-size:16px;font-weight:' + (k === i ? '700' : '500') + ';color:' + (k === i ? '#000' : '#5E5E5E') + ';cursor:pointer'
+    }));
+    return { tabs, cur: S[i] };
+  }
+}
+</script>
+</body>
+</html>

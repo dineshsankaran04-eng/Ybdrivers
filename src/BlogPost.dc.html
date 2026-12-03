@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog post (shared article template)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000">
+<article>
+<header style="padding: 40px 0 32px">
+<div style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5E5E; margin-bottom: 20px"><a href="Main.dc.html" style="color: #5E5E5E">Home</a> / <a href="Blog.dc.html" style="color: #5E5E5E">Blog</a> / <span style="color: #000">{{p.cat}}</span></nav>
+<span style="font-size: 13px; font-weight: 700; background: #53FD97; padding: 4px 10px; border-radius: 999px">{{p.cat}}</span>
+<h1 style="font-family: Manrope, Inter, sans-serif; letter-spacing: -0.02em; font-size: 46px; font-weight: 800; line-height: 1.1; margin: 16px 0 16px">{{p.title}}</h1>
+<p style="margin: 0 0 20px; font-size: 20px; line-height: 1.6; color: #4B4B4B">{{p.desc}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: #5E5E5E"><span>By the YBDrivers team</span><span>Updated {{p.date}}</span><span>{{p.mins}} min read</span></div>
+</div>
+</header>
+
+<div style="max-width: 1040px; margin: 0 auto 40px; padding: 0 24px; box-sizing: border-box">
+<img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 440px; object-fit: cover; object-position: {{p.pos}}; border-radius: 24px; display: block">
+</div>
+
+<div class="art" style="max-width: 760px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div role="note" style="background: #000; color: #fff; border-radius: 20px; padding: 28px; margin-bottom: 32px">
+<p style="margin: 0 0 12px; color: #53FD97; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Quick answer</p>
+<ul style="margin: 0; padding-left: 20px; color: #fff; font-size: 17px; line-height: 1.7"><sc-for list="{{p.quick}}" as="q" hint-placeholder-count="3"><li><sc-for list="{{q.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}" style="color: #53FD97; font-weight: 600">{{g.tx}}</a></sc-if></sc-for></li></sc-for></ul>
+</div>
+
+<nav aria-label="In this guide" style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px">
+<p style="margin: 0 0 8px; font-weight: 700; font-size: 15px">In this guide</p>
+<ul style="margin: 0; padding-left: 0; list-style: none; font-size: 16px; line-height: 1.9"><sc-for list="{{p.toc}}" as="t" hint-placeholder-count="5"><li><a href="{{t.href}}">{{t.text}}</a></li></sc-for></ul>
+</nav>
+
+<sc-for list="{{p.blocks}}" as="b" hint-placeholder-count="8">
+<sc-if value="{{b.isH2}}" hint-placeholder-val="{{false}}"><h2 id="{{b.id}}">{{b.text}}</h2></sc-if>
+<sc-if value="{{b.isH3}}" hint-placeholder-val="{{false}}"><h3>{{b.text}}</h3></sc-if>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}"><p><sc-for list="{{b.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}">{{g.tx}}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{b.isUl}}" hint-placeholder-val="{{false}}"><ul><sc-for list="{{b.items}}" as="it" hint-placeholder-count="3"><li><sc-for list="{{it.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}">{{g.tx}}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{b.isTable}}" hint-placeholder-val="{{false}}"><div style="overflow-x: auto"><table class="tbl"><thead><tr><sc-for list="{{b.head}}" as="h" hint-placeholder-count="2"><th scope="col">{{h}}</th></sc-for></tr></thead><tbody><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="2"><td>{{c}}</td></sc-for></tr></sc-for></tbody></table></div></sc-if>
+<sc-if value="{{b.isTip}}" hint-placeholder-val="{{false}}"><div style="background: #EAFBF1; border-radius: 16px; padding: 18px 20px; margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #0E5C34"><strong>Tip:</strong> {{b.text}}</div></sc-if>
+<sc-if value="{{b.isCta}}" hint-placeholder-val="{{false}}"><div style="background: #000; color: #fff; border-radius: 20px; padding: 26px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between"><div style="flex: 1 1 300px"><strong style="display: block; font-family: Manrope, Inter, sans-serif; font-size: 21px; margin-bottom: 4px">{{b.title}}</strong><span style="color: #BDBDBD; font-size: 15px">{{b.text}}</span></div><a href="{{b.href}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #53FD97; color: #000; font-weight: 600; text-decoration: none">{{b.label}}</a></div></sc-if>
+</sc-for>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div style="border-top: 1px solid #EBEBEB; margin-bottom: 48px">
+<sc-for list="{{p.faqs}}" as="f" hint-placeholder-count="3">
+<details style="border-bottom: 1px solid #EBEBEB; padding: 4px 0">
+<summary style="cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 18px; line-height: 1.4">{{f.q}}</summary>
+<p style="margin: 0 0 18px">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</article>
+
+<section aria-label="Related guides" style="background: #F7F7F7; padding: 56px 0">
+<div style="max-width: 1040px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<h2 style="font-family: Manrope, Inter, sans-serif; letter-spacing: -0.02em; font-size: 26px; font-weight: 800; margin: 0 0 20px">Keep reading</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{p.related}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}" style="background: #fff; border-radius: 18px; overflow: hidden; text-decoration: none; color: #000; display: flex; flex-direction: column">
+<img src="{{r.img}}" alt="" style="width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: {{r.pos}}; display: block">
+<span style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E5E">{{r.cat}} · {{r.mins}} min read</span><strong style="font-family: Manrope, Inter, sans-serif; font-size: 18px; line-height: 1.3">{{r.title}}</strong></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"enum","options":["tirupati","party","monthly","valet","pondy","verify","elderly","pongal"],"default":"tirupati"},"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const IMG = {
+      temple: ["/_blob/cf7e36fdf152772b2251144eb72295d3", "50% 30%"],
+      highway: ["/_blob/25444dc8fc914e1684465ad6563cf10e", "50% 55%"],
+      events: ["/_blob/efa02789566e5c7ee5d8cfc2fac8f00c", "50% 50%"],
+      monthly: ["/_blob/426ee883b43769421d1cdc09b91c73c6", "50% 50%"],
+      wedding: ["/_blob/39c302ca70f592d34d67ed4f1b9967fd", "50% 45%"],
+      coast: ["/_blob/739389abe220b004307abe86a1ae81cc", "35% 50%"],
+      safety: ["/_blob/eac7970d1198f2b0f5e71123d1bebfea", "50% 40%"],
+      elderly: ["/_blob/1936fd934746e6e133b1ddebb3ae1535", "50% 50%"],
+      omr: ["/_blob/bf0c7ab2efc426f10aa6e6966beb8c5a", "50% 40%"]
+    };
+    const POSTS = {
+      cost: { title: "How much does an acting driver cost in Chennai? (2026 price guide)", cat: "Pricing guide", mins: 6, img: "omr", href: "BlogCost.dc.html" },
+      tirupati: {
+        href: "BlogTirupati.dc.html", img: "temple", cat: "Road trips", mins: 7,
+        title: "Chennai to Tirupati in your own car: route, timings and tips",
+        desc: "Driving to Tirupati and Tirumala from Chennai with your family? Here's the route, how long it takes, what to plan for the ghat road, and how a driver makes the day easier.",
+        alt: "A temple gopuram on a quiet street, the kind of trip families take to Tirupati",
+        quick: [
+          "**Distance:** about 140 km from Chennai to Tirupati town, plus around 20 km of ghat road up to Tirumala.",
+          "**Driving time:** usually 3 to 4 hours to Tirupati, depending on traffic and stops.",
+          "**With a YB driver:** ₹1,500 for a same-day round trip (12 hours), or ₹3,000 for two days. [See outstation prices](Services.dc.html#outstation)."
+        ],
+        blocks: [
+          ["p", "Tirupati is one of the most popular family drives out of Chennai. Many families prefer their own car: everyone travels together, there's room for luggage and offerings, and you leave when you're ready. The catch is a long day behind the wheel, often starting before dawn. That's exactly where an [acting driver](Services.dc.html#outstation) helps."],
+          ["h2", "route", "The route from Chennai"],
+          ["p", "The most common route heads west through Poonamallee and Tiruvallur, then north-west via Tiruttani and Puttur into Tirupati. Families in South Chennai (OMR, Velachery, Tambaram) sometimes join the route via the outer ring roads to avoid city traffic. Your driver will pick the best route for the time of day."],
+          ["ul", ["**Chennai → Tiruvallur:** busy in the morning, so an early start helps.", "**Tiruttani → Puttur → Tirupati:** a smoother highway stretch, with plenty of places to stop for breakfast and fuel.", "**Tirupati → Tirumala:** the ghat road, with separate roads going up and coming down."]],
+          ["h2", "timing", "When to leave"],
+          ["p", "Leave Chennai by 4 or 5 AM if you have an early darshan slot. You'll avoid city traffic and reach the Alipiri checkpoint at the foot of the ghat road before the morning rush. Allow time for the vehicle and luggage check at Alipiri."],
+          ["tip", "Book darshan tickets and any accommodation on the official TTD website before you fix the travel date, then book your driver for that day."],
+          ["h2", "ghat", "Driving the ghat road"],
+          ["p", "The ghat road to Tirumala has many hairpin bends, and drivers need to stay patient behind buses. Ghat road timings and rules are set by the temple authorities and can change, so check the latest before you travel. An experienced driver who knows the road makes this stretch much less tiring for the family."],
+          ["h2", "cost", "What it costs with a driver"],
+          ["table", ["Trip plan", "Driver fee"], [["Same-day round trip (up to 12 hours)", "₹1,500"], ["Same day, running 14 hours", "₹1,700"], ["Two-day trip with an overnight stay", "₹3,000"], ["Luxury car, same day", "₹1,800"]]],
+          ["p", "Fuel and tolls are paid by you as usual. On overnight trips you arrange or pay for the driver's food and a place to stay. Read the full [acting driver price guide](BlogCost.dc.html) for every rate."],
+          ["cta", "Planning a Tirupati trip?", "Tell us your date and pickup area. We'll confirm a driver and fare on WhatsApp.", "Main.dc.html#top", "Get my fare"],
+          ["h2", "tips", "Tips for a smooth trip"],
+          ["ul", ["Carry ID for everyone in the car; it's often checked for darshan.", "Keep FASTag topped up so toll plazas are quick.", "Pack light snacks and water for the queue.", "If you'll stay overnight, a **two-day round trip** is less tiring than squeezing everything into one day.", "Elderly travellers? Read our guide on [hospital and temple trips with parents](BlogElderly.dc.html)."]]
+        ],
+        faqs: [
+          ["How long does it take to drive from Chennai to Tirupati?", "Usually 3 to 4 hours to Tirupati town for about 140 km, plus time for the ghat road up to Tirumala and the checks at Alipiri."],
+          ["How much does a driver for a Chennai to Tirupati trip cost?", "With YBDrivers a same-day round trip is ₹1,500 for up to 12 hours (₹1,800 for luxury cars), with ₹100 for each extra hour. A two-day trip is ₹3,000. Fuel and tolls are extra."],
+          ["Can the driver wait while we have darshan?", "Yes. On a round trip the driver stays with you the whole day and waits while you're at the temple."],
+          ["Should we do Tirupati in one day or two?", "One day works if you have an early darshan slot and leave Chennai before dawn. With elderly family members or a late slot, two days is more comfortable."]
+        ],
+        related: ["pondy", "pongal", "cost"]
+      },
+      party: {
+        href: "BlogParty.dc.html", img: "events", cat: "Safety", mins: 5,
+        title: "Driving home after a party: why an acting driver beats a cab",
+        desc: "Heading to a party, a wedding reception or a late dinner on ECR? Here's how to get yourself and your car home safely, and what it costs.",
+        alt: "Guests arriving at an evening event while a valet driver takes the car keys",
+        quick: [
+          "**Never drive after drinking.** It's dangerous and a serious offence under the Motor Vehicles Act.",
+          "**An acting driver brings you and your car home together**, so there's no picking it up the next morning.",
+          "**Cost:** from ₹500 for 5 hours, plus ₹100 for pickups between 10 PM and 5:30 AM. [See city prices](Services.dc.html#city)."
+        ],
+        blocks: [
+          ["p", "A wedding reception, an office party or dinner with friends on ECR: the evening is great until the question of getting home. Taking a cab means leaving your car behind and coming back for it the next day. Driving yourself after a drink isn't an option at all. An acting driver solves both problems: you go home in your own car, safely."],
+          ["h2", "law", "The rules on drunk driving"],
+          ["p", "Under the Motor Vehicles Act, driving under the influence can mean a fine of up to ₹10,000 and/or up to six months in prison for a first offence, with tougher penalties for repeat offences. Police in Chennai run regular checks, especially on weekends and festival nights. More importantly, it puts you and everyone else on the road at risk."],
+          ["h2", "how", "How booking a driver for the night works"],
+          ["ul", ["**Book before you go out.** Message us your pickup time and venue on WhatsApp, or use the [fare calculator](Main.dc.html#top).", "**Your driver arrives at the venue** at the time you choose, or when you call.", "**You ride home in your own car.** The driver parks it at home and leaves."]],
+          ["tip", "Book the driver for the whole evening. They can drive you to the venue too, and nobody in your group has to stay sober to drive."],
+          ["h2", "cost", "What a party night costs"],
+          ["table", ["Evening", "Driver fee"], [["Drop and pickup within 5 hours, before 10 PM", "₹500"], ["6 hours with a 10:30 PM pickup", "₹700"], ["8 hours, late night", "₹900"], ["Luxury car, 5 hours at night", "₹800"]]],
+          ["p", "Fuel and parking are paid by you. See the full [price guide](BlogCost.dc.html) for every rate."],
+          ["h2", "vs-cab", "Acting driver vs cab"],
+          ["ul", ["**Your car comes home with you.** No second trip the next morning.", "**One price for the evening**, however many stops you make.", "**Room for everyone** in your own car, which helps with families and wedding guests.", "**A verified driver.** Read [how we verify every driver](BlogVerify.dc.html)."]],
+          ["cta", "Going out this weekend?", "Book your driver now and enjoy the evening.", "https://wa.me/919884467150?text=Hi%20YBDrivers%2C%20I%20need%20a%20driver%20tonight", "Book on WhatsApp"]
+        ],
+        faqs: [
+          ["Can I book an acting driver for a party in Chennai?", "Yes. Tell us the venue, time and pickup area on WhatsApp. Drivers usually reach high-demand areas in 20–30 minutes, but booking ahead on busy nights is best."],
+          ["Is there an extra charge for late-night trips?", "City trips with a pickup between 10 PM and 5:30 AM add ₹100."],
+          ["Will the driver also take me to the venue?", "Yes. Book the whole evening and the driver takes you there, waits or comes back, and drives you home."]
+        ],
+        related: ["verify", "cost", "valet"]
+      },
+      monthly: {
+        href: "BlogMonthly.dc.html", img: "monthly", cat: "Monthly drivers", mins: 6,
+        title: "Hiring a monthly driver in Chennai: what to check before you sign",
+        desc: "A good monthly driver makes daily life much easier. Here's the checklist to use, whether you hire privately or through a service.",
+        alt: "A driver waiting by an SUV at an apartment gate in the morning",
+        quick: [
+          "**Check documents and get police verification** before day one.",
+          "**Agree hours, weekly off, leave cover and overtime in writing.**",
+          "**YB monthly drivers:** from ₹24,000 a month for 10 hours a day, with replacements when your driver is on leave. [See monthly plans](Services.dc.html#monthly)."
+        ],
+        blocks: [
+          ["p", "For office commutes along OMR, school runs, or parents who've stopped driving, a monthly driver is a big help. But the person you hire will drive your family every day, so it's worth checking carefully."],
+          ["h2", "documents", "1. Documents and verification"],
+          ["ul", ["**Driving licence:** check it's valid for your type of car and hasn't expired.", "**ID and address proof:** Aadhaar plus a current address.", "**Police verification:** do it before the driver starts, not after.", "**References:** a past employer you can actually call."]],
+          ["h2", "skills", "2. A proper test drive"],
+          ["p", "Take a 30-minute drive in your own car through real Chennai traffic. Watch how they handle signals, two-wheelers cutting in, parking and, if your car is an automatic, smooth braking. A calm driver matters more than a fast one."],
+          ["h2", "terms", "3. Agree the terms in writing"],
+          ["ul", ["Daily hours (for example 8 AM to 6 PM) and the weekly off.", "The overtime rate for late nights and outstation days.", "Who pays fuel, parking and tolls (usually you).", "What happens when the driver is on leave or unwell.", "Notice period on both sides."]],
+          ["tip", "Leave cover is what catches most families out. When a private driver takes leave you're left without one, which is why a service with replacements is popular."],
+          ["h2", "private-vs-service", "Private hire vs a driver service"],
+          ["table", ["", "Hiring privately", "YB monthly driver"], [["Verification", "You arrange it", "Done before day one"], ["Leave cover", "You find a replacement", "Replacement provided"], ["Changing driver", "Awkward", "Just ask us"], ["Price", "Negotiated", "Fixed: ₹24,000 (10 hrs) or ₹26,000 (12 hrs)"]]],
+          ["p", "Read [how we verify drivers](BlogVerify.dc.html), or see monthly plans on the [services page](Services.dc.html#monthly). On OMR? Our [OMR page](AreaOMR.dc.html) covers local commutes."],
+          ["cta", "Want the same driver every day?", "Tell us your hours and area. We'll match you with a verified driver.", "Main.dc.html#top", "Get a monthly quote"]
+        ],
+        faqs: [
+          ["How much does a monthly driver cost in Chennai?", "With YBDrivers, ₹24,000 a month for 10 hours a day or ₹26,000 for 12 hours, for normal cars. Luxury cars are ₹28,000 and ₹30,000. Extra hours are ₹100 each."],
+          ["What happens when my monthly driver takes leave?", "We send a verified replacement so you're never without a driver."],
+          ["Can I get a monthly driver for my parents?", "Yes. Many families book one for parents' hospital visits, errands and temple trips, and pay by UPI from anywhere."]
+        ],
+        related: ["elderly", "verify", "cost"]
+      },
+      valet: {
+        href: "BlogValet.dc.html", img: "wedding", cat: "Business", mins: 6,
+        title: "Valet parking checklist for wedding halls in Chennai",
+        desc: "For mandapams, banquet halls and wedding planners: how to plan valet so guests arrive smoothly and cars come back fast.",
+        alt: "A decorated South Indian wedding hall entrance with banana trees and garlands",
+        quick: [
+          "**Do a site visit** and agree the drop-off point, the parking area and the route between them.",
+          "**Plan for the peak:** most guests arrive within the same hour around the muhurtham or reception.",
+          "**YB valet:** ₹600 per driver for 5 hours, plus a supervisor for every 10 drivers. [See valet prices](Services.dc.html#valet)."
+        ],
+        blocks: [
+          ["p", "At a wedding, guests remember the first few minutes: pulling up at the entrance, someone taking the keys, walking straight in. Good valet makes that feel effortless. Here's the checklist we use with halls and planners across Chennai."],
+          ["h2", "before", "Before the day"],
+          ["ul", ["**Site visit:** walk the drop-off point, the parking area and the route between them.", "**Peak times:** share the muhurtham and reception times. Arrivals bunch up just before both.", "**Guest count and expected cars**, so we can suggest the right team size.", "**Parking space:** confirm how many cars fit and whether there's overflow parking nearby.", "**Lighting** on the parking route for evening receptions."]],
+          ["h2", "team", "On the day: the team"],
+          ["ul", ["Uniformed drivers with ID cards at the entrance.", "**One supervisor for every 10 drivers** to manage the queue and key board.", "A numbered token for every car, matched to a key board.", "Phone or radio contact between the entrance and the parking area."]],
+          ["tip", "Ask the hall to keep one lane at the entrance clear for returning cars. It halves the wait when everyone leaves at once."],
+          ["h2", "keys", "Key handling"],
+          ["p", "Every key gets a numbered tag, every guest gets the matching token, and keys stay on a supervised board. Agree with your valet partner beforehand how any damage claims would be handled."],
+          ["h2", "cost", "What wedding valet costs"],
+          ["table", ["Event", "Valet fee"], [["5 drivers, 5 hours", "₹3,700"], ["10 drivers, 5 hours", "₹6,700"], ["10 drivers, 7 hours", "₹8,700"], ["20 drivers, 5 hours", "₹13,400"]]],
+          ["p", "Luxury-car valet is ₹1,000 per driver. See [YB for Business](Business.dc.html) for contracts with halls and planners."],
+          ["cta", "Planning a wedding or event?", "Get a valet quote in one working day.", "Business.dc.html", "Get a business quote"]
+        ],
+        faqs: [
+          ["How many valet drivers do I need for a wedding?", "It depends on the expected number of cars, how far the parking is and how bunched the arrivals are. We suggest a number after a quick site visit or call."],
+          ["How much does wedding valet parking cost in Chennai?", "YB valet is ₹600 per driver for 5 hours (₹1,000 for luxury cars), plus ₹700 per supervisor for every 10 drivers, and ₹100 per driver for each extra hour."],
+          ["Do you provide valet for hospitals and restaurants too?", "Yes, as one-off events or monthly contracts. See YB for Business."]
+        ],
+        related: ["party", "verify", "cost"]
+      },
+      pondy: {
+        href: "BlogPondy.dc.html", img: "coast", cat: "Road trips", mins: 6,
+        title: "Chennai to Pondicherry on ECR: the perfect weekend drive",
+        desc: "The East Coast Road is one of the prettiest drives in Tamil Nadu. Here's the route, the best stops and how to enjoy it without spending the day at the wheel.",
+        alt: "A car on a coastal road with the beach and sea beside it",
+        quick: [
+          "**Distance:** about 150 km along ECR, usually around 3 to 3.5 hours without long stops.",
+          "**Best stops:** Muttukadu, Mahabalipuram and the stretch towards Marakkanam.",
+          "**With a YB driver:** ₹1,800 one-way, or ₹1,500 a day for a round trip. [See outstation prices](Services.dc.html#outstation)."
+        ],
+        blocks: [
+          ["p", "Few drives near Chennai beat ECR: the sea on one side, palm trees, small fishing villages and Pondicherry's French Quarter at the end. With a driver, you get to enjoy all of it instead of watching the road."],
+          ["h2", "route", "The route"],
+          ["p", "Join ECR from Thiruvanmiyur or Neelankarai and head south. The road runs past Injambakkam, Muttukadu and Kovalam towards Mahabalipuram, then on through Kalpakkam and Marakkanam to Pondicherry. Families near [OMR](AreaOMR.dc.html) can cut across to ECR to save time."],
+          ["h2", "stops", "Stops worth making"],
+          ["ul", ["**Muttukadu:** backwaters and boating, about an hour from the city.", "**Mahabalipuram:** the Shore Temple and rock carvings, about 55 km from Chennai.", "**The road after Kalpakkam:** quieter, with sea views and lots of small stops.", "**Auroville:** just before Pondicherry, for a calmer afternoon."]],
+          ["tip", "Leave early on Saturday mornings. ECR gets busy when everyone leaves the city on Friday evening and comes back on Sunday."],
+          ["h2", "plans", "Day trip or weekend?"],
+          ["table", ["Plan", "Driver fee"], [["One-way drop in Pondicherry", "₹1,800 + driver's food and bus fare back"], ["Same-day round trip (12 hours)", "₹1,500"], ["Two-day weekend", "₹3,000 + driver's food and stay"], ["Luxury car, two days", "₹3,600"]]],
+          ["p", "Fuel and tolls are extra. All rates are in the [price guide](BlogCost.dc.html). Planning a longer trip? See [Chennai to Tirupati](BlogTirupati.dc.html)."],
+          ["cta", "Weekend on ECR?", "Book a driver for the drive and relax all the way to Pondy.", "Main.dc.html#top", "Get my fare"]
+        ],
+        faqs: [
+          ["How far is Pondicherry from Chennai by ECR?", "About 150 km. Without long stops it usually takes around 3 to 3.5 hours, longer on weekend afternoons."],
+          ["How much is a driver for a Chennai to Pondicherry trip?", "₹1,800 one-way (up to 250 km), plus the driver's food and bus fare back. A same-day round trip is ₹1,500, or ₹3,000 for two days."],
+          ["Is ECR better than the GST Road route?", "ECR is the scenic choice with beach stops. GST Road via Tindivanam can be quicker in some traffic. Your driver will suggest the best one on the day."]
+        ],
+        related: ["tirupati", "pongal", "party"]
+      },
+      verify: {
+        href: "BlogVerify.dc.html", img: "safety", cat: "Safety", mins: 5,
+        title: "How we verify every YB driver, step by step",
+        desc: "Someone is driving your car and your family, so here's exactly how every YBDrivers driver is checked, trained and kept accountable.",
+        alt: "A supervisor checking a driver's ID card and documents",
+        quick: [
+          "**Five checks before the first trip:** documents, police verification, road test, training and probation.",
+          "**Every trip is rated**, and low-rated drivers are retrained or removed.",
+          "**You get the driver's name, photo and number on WhatsApp** before pickup. [More on safety](Safety.dc.html)."
+        ],
+        blocks: [
+          ["p", "Booking a driver comes down to trust. Here's how we earn it."],
+          ["h2", "steps", "The five checks"],
+          ["ul", ["**1. Documents:** a valid driving licence, Aadhaar and address proof, checked against the originals.", "**2. Police verification:** a background check completed before the driver goes live.", "**3. Road test:** manual and automatic cars, in city traffic and on the highway.", "**4. Training:** courtesy, safe driving, caring for elderly passengers and what to do if something goes wrong.", "**5. Probation:** early trips reviewed closely before full activation."]],
+          ["h2", "on-trip", "On every trip"],
+          ["ul", ["The driver's details are sent to you before pickup.", "Drivers arrive in uniform with a YB ID card.", "You can share the driver's details with family in one tap.", "Every trip is rated, and our team follows up on low ratings."]],
+          ["tip", "Check that the name and photo on WhatsApp match the person at your door before you hand over the keys."],
+          ["h2", "you", "What you can do"],
+          ["ul", ["Tell us about any car-specific quirks (an automatic, a long car, a tricky gate).", "Share your route preferences, such as avoiding a busy road.", "Call or WhatsApp us any time if something feels wrong. A real person picks up."]],
+          ["p", "Looking for a regular driver? Read [what to check before hiring a monthly driver](BlogMonthly.dc.html), or see our [services](Services.dc.html#city)."],
+          ["cta", "Book a verified driver", "Clear prices, confirmed before you ride.", "Main.dc.html#top", "Get my fare"]
+        ],
+        faqs: [
+          ["Are YB drivers police verified?", "Yes. Every driver completes police verification before their first trip."],
+          ["Can I see who my driver is before pickup?", "Yes. We send the driver's name, photo and phone number on WhatsApp before pickup."],
+          ["What if I'm not happy with a driver?", "Tell us. We follow up on every low rating, and drivers who fall below our standards are retrained or removed."]
+        ],
+        related: ["monthly", "elderly", "party"]
+      },
+      elderly: {
+        href: "BlogElderly.dc.html", img: "elderly", cat: "Monthly drivers", mins: 5,
+        title: "Taking elderly parents to hospital appointments without stress",
+        desc: "Practical tips for hospital visits with parents in Chennai, from booking a patient driver to planning around waiting times.",
+        alt: "A driver helping an elderly couple into their car outside a hospital",
+        quick: [
+          "**Book a 5-hour block.** Hospital visits almost always involve waiting, and waiting time is included.",
+          "**The driver drops you at the entrance** and waits while you're inside.",
+          "**From ₹500 for 5 hours**, or a monthly plan for regular visits. [See city prices](Services.dc.html#city)."
+        ],
+        blocks: [
+          ["p", "Hospital days are tiring enough for parents: early appointments, long queues, tests in different blocks. Driving and parking on top of that adds stress the family doesn't need, especially if you live away from Chennai."],
+          ["h2", "before", "Before the appointment"],
+          ["ul", ["Keep the appointment slip, previous reports, medicines and ID in one folder.", "Book the driver with **extra time**. A 5-hour block usually covers consultation, tests and the pharmacy.", "Ask the hospital whether a wheelchair can be ready at the entrance if needed."]],
+          ["h2", "on-the-day", "On the day"],
+          ["ul", ["The driver picks your parents up at home and helps them in and out of the car.", "Drop-off is right at the entrance, so there's no walk from the parking lot.", "The driver waits and brings the car round when you're ready."]],
+          ["tip", "Living abroad or in another city? Book on WhatsApp, share the driver's details with your parents and pay by UPI from anywhere."],
+          ["h2", "regular", "For regular visits"],
+          ["p", "If your parents have weekly check-ups, physiotherapy or dialysis, a [monthly driver](BlogMonthly.dc.html) gives them the same familiar face every time. See [monthly plans](Services.dc.html#monthly)."],
+          ["h2", "cost", "What it costs"],
+          ["table", ["Visit", "Driver fee"], [["Up to 5 hours", "₹500"], ["7 hours (tests plus a second consultation)", "₹700"], ["Monthly, 10 hours a day", "₹24,000 / month"]]],
+          ["cta", "Booking for your parents?", "We'll send a patient, verified driver.", "Main.dc.html#top", "Get my fare"]
+        ],
+        faqs: [
+          ["Can the driver help my parents in and out of the car?", "Yes. Our drivers are trained to help elderly passengers and to drop them right at the entrance."],
+          ["Can I book a driver for my parents from abroad?", "Yes. Book on WhatsApp, share the driver's details with your parents and pay by UPI."],
+          ["Does waiting time cost extra?", "No. Waiting is included in your booked hours. Only time beyond the booking is charged, at ₹100 an hour."]
+        ],
+        related: ["monthly", "verify", "cost"]
+      },
+      pongal: {
+        href: "BlogPongal.dc.html", img: "highway", cat: "Road trips", mins: 5,
+        title: "Driving home for Pongal: planning a smooth outstation trip",
+        desc: "Heading to your hometown for Pongal? How to beat the festival rush out of Chennai, plan the drive and keep the trip relaxed.",
+        alt: "A family car on an open highway",
+        quick: [
+          "**Leave early:** the days before Bhogi and Thai Pongal are the busiest on roads out of Chennai.",
+          "**Book your driver early**, since festival dates fill up fast.",
+          "**Round trips:** ₹1,500 a day for up to 12 hours of driving. [See outstation prices](Services.dc.html#outstation)."
+        ],
+        blocks: [
+          ["p", "Pongal means a trip home for lakhs of Chennai families, to Trichy, Madurai, Tirunelveli, Thanjavur and beyond. It's a lovely drive and a tiring one. Here's how to plan it."],
+          ["h2", "timing", "When to travel"],
+          ["ul", ["**Avoid the evening before Bhogi.** That's when the city empties onto the highways.", "**Start before dawn.** You'll clear Tambaram and Perungalathur before the traffic builds.", "**Plan the return** a day after most people come back if you can."]],
+          ["h2", "route", "Routes out of Chennai"],
+          ["p", "Most southbound trips use GST Road through Tambaram and Chengalpattu towards Villupuram, then on towards Trichy and Madurai. Families in South Chennai and on [OMR](AreaOMR.dc.html) can join via the outer roads to skip city traffic."],
+          ["tip", "Top up FASTag before you leave. Festival queues at toll plazas are long enough without balance problems."],
+          ["h2", "driver", "Why take a driver"],
+          ["ul", ["You travel in your own car with all your luggage and gifts.", "One person isn't stuck driving 6 to 8 hours each way.", "The driver stays for the trip and drives you back."]],
+          ["h2", "cost", "What a Pongal trip costs"],
+          ["table", ["Trip", "Driver fee"], [["Three-day round trip", "₹4,500"], ["Four-day round trip", "₹6,000"], ["Four days, luxury car", "₹7,200"]]],
+          ["p", "Fuel and tolls are extra, and you arrange the driver's food and stay. See the [price guide](BlogCost.dc.html) and [Chennai to Tirupati](BlogTirupati.dc.html) for more road trips."],
+          ["cta", "Going home for Pongal?", "Book your driver early. Festival dates go fast.", "Main.dc.html#top", "Get my fare"]
+        ],
+        faqs: [
+          ["How early should I book a driver for Pongal?", "As early as possible. Drivers for the days around Bhogi and Thai Pongal are in high demand."],
+          ["Can the driver stay for my whole trip?", "Yes. On a round trip the driver stays with you, at ₹1,500 a day for up to 12 hours of driving. You arrange their food and stay."],
+          ["Is a one-way trip possible for longer distances?", "One-way prices cover up to 250 km. For longer one-way trips, message us for a quote."]
+        ],
+        related: ["tirupati", "pondy", "cost"]
+      }
+    };
+    const slug = POSTS[this.props.slug] && this.props.slug !== 'cost' ? this.props.slug : 'tirupati';
+    const P = POSTS[slug];
+    const segs = (text) => {
+      const out = [];
+      const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) out.push({ tx: text.slice(last, m.index), plain: true });
+        if (m[1]) out.push({ tx: m[1], href: m[2], link: true }); else out.push({ tx: m[3], bold: true });
+        last = re.lastIndex;
+      }
+      if (last < text.length) out.push({ tx: text.slice(last), plain: true });
+      return out;
+    };
+    const blocks = P.blocks.map((b) => {
+      const t = b[0];
+      if (t === 'h2') return { isH2: true, id: b[1], text: b[2] };
+      if (t === 'h3') return { isH3: true, text: b[1] };
+      if (t === 'p') return { isP: true, segs: segs(b[1]) };
+      if (t === 'ul') return { isUl: true, items: b[1].map((x) => ({ segs: segs(x) })) };
+      if (t === 'table') return { isTable: true, head: b[1], rows: b[2].map((r) => ({ cells: r })) };
+      if (t === 'tip') return { isTip: true, text: b[1] };
+      if (t === 'cta') return { isCta: true, title: b[1], text: b[2], href: b[3], label: b[4] };
+      return {};
+    });
+    const toc = blocks.filter((b) => b.isH2).map((b) => ({ href: '#' + b.id, text: b.text })).concat([{ href: '#faq', text: 'FAQs' }]);
+    const related = P.related.map((s) => { const r = POSTS[s]; return { href: r.href, title: r.title, cat: r.cat, mins: r.mins, img: IMG[r.img][0], pos: IMG[r.img][1] }; });
+    const p = {
+      slug, title: P.title, desc: P.desc, cat: P.cat, mins: P.mins, date: 'December 2026', alt: P.alt,
+      img: IMG[P.img][0], pos: IMG[P.img][1], quick: P.quick.map((q) => ({ segs: segs(q) })), toc, blocks,
+      faqs: P.faqs.map(([q, a]) => ({ q, a })), related
+    };
+    return { p };
+  }
+}
+</script>
+</body>
+</html>

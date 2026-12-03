@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Locations — YBDrivers Chennai</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="locations" hint-size="100%,88px"></dc-import></div>
+
+<section class="loc-hero" style="background: #EAFBF1; padding: 80px 0 96px">
+<div class="wrap loc-wrap">
+<div class="loc-head" style="text-align: center; max-width: 980px; margin: 0 auto 56px">
+<h1 class="loc-title" style="font-size: 56px; font-weight: 800; line-height: 1.15">All major locations in <span class="loc-badge" style="display: inline-block; background: #000; color: #53FD97; padding: 2px 16px 6px; border-radius: 14px; line-height: 1.1">Chennai</span></h1>
+<p style="margin: 20px auto 0; color: #4B4B4B; font-size: 19px; line-height: 1.6; max-width: 600px">13 areas covered. 20–30 min arrival in our high-demand areas. Tap a pin to see how fast we reach you.</p>
+</div>
+<div class="loc-grid" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div class="card loc-mapcard" style="flex: 1.4 1 520px; min-width: 0; padding: 16px; border-radius: 28px">
+<div class="m-map" style="position: relative; height: 600px; border-radius: 16px; overflow: hidden; background: #F4F1EA">
+<svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M90 0 C89 10 91 20 89 30 C87 40 90 52 89 62 C88 74 91 86 90 100 L100 100 L100 0 Z" fill="#CFE6F3"></path>
+<path d="M0 30 C25 33 55 27 83 31" stroke="#fff" stroke-width="1.4" fill="none"></path>
+<path d="M10 0 C22 30 30 60 26 100" stroke="#fff" stroke-width="1.4" fill="none"></path>
+<path d="M54 20 C60 50 66 75 72 100" stroke="#fff" stroke-width="1.6" fill="none"></path>
+<path d="M0 62 C30 58 55 60 80 56" stroke="#fff" stroke-width="1.2" fill="none"></path>
+</svg>
+<span style="position: absolute; right: 2%; top: 40%; font-size: 12px; font-weight: 600; color: #3C6E8C; writing-mode: vertical-rl">Bay of Bengal</span>
+<sc-for list="{{areas}}" as="p" hint-placeholder-count="13">
+<button type="button" class="m-pin" aria-label="{{p.name}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.pinStyle}}"><span style="{{p.dotStyle}}"></span><span class="m-pin-label">{{p.name}}</span></button>
+</sc-for>
+</div>
+</div>
+<div class="card loc-detail" style="flex: 1 1 360px; min-width: 0; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<img src="{{sel.img}}" alt="{{sel.name}}" style="object-position: {{sel.pos}}; height: 240px; width: 100%; object-fit: cover; display: block">
+<div class="loc-detail-body" style="padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><div><h2 style="font-size: 28px; font-weight: 800">{{sel.name}}</h2><div style="color: #5E5E5E">{{sel.desc}}</div></div><span style="background: {{sel.zoneBg}}; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; white-space: nowrap">{{sel.zone}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #EBEBEB; padding-top: 16px">
+<div><div style="font-size: 13px; color: #5E5E5E">Typical arrival</div><strong>{{sel.eta}}</strong></div>
+<div><div style="font-size: 13px; color: #5E5E5E">Popular for</div><strong>{{sel.use}}</strong></div>
+</div>
+<a href="{{sel.href}}" class="pill" style="background: #000; color: #fff; margin-top: auto">View {{sel.name}} page</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 72px 0">
+<div class="wrap">
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 24px">Every area we serve</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="8">
+<a href="{{a.href}}" style="text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 8px">
+<img src="{{a.img}}" alt="{{a.name}}" style="aspect-ratio: 4 / 3; height: auto; border-radius: 14px; width: 100%; object-fit: cover; object-position: {{a.pos}}; display: block">
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong>{{a.name}}</strong><span style="font-size: 14px">{{a.etaShort}}</span></div>
+<div style="font-size: 14px; color: #5E5E5E; margin-top: -6px">{{a.desc}}</div>
+<div style="font-size: 13px; display: flex; gap: 6px; align-items: center"><span style="{{a.dotStyle}}"></span>{{a.zone}}</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #F7F7F7; padding: 72px 0">
+<div class="wrap">
+<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 8px">Popular outstation routes</h2>
+<p style="margin: 0 0 24px; color: #5E5E5E">Your car, our driver, from anywhere in Chennai.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-for list="{{routes}}" as="r" hint-placeholder-count="6">
+<div class="card" style="padding: 20px"><div style="font-size: 13px; color: #5E5E5E">Chennai →</div><strong style="font-size: 20px; font-family: Manrope">{{r.to}}</strong><div style="font-size: 14px; color: #4B4B4B; margin-top: 4px">{{r.km}} · {{r.price}}</div></div>
+</sc-for>
+</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span style="font-weight: 600">Don't see your area?</span><a href="https://wa.me/919884467150?text=Do%20you%20serve%20my%20area%3F" class="pill" style="background: #000; color: #fff">Ask us on WhatsApp</a></div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { area: 'OMR' }; }
+  renderVals() {
+    const APOS = {"Anna Nagar": "50% 72%", "Nungambakkam": "50% 62%", "T. Nagar": "50% 60%", "Mylapore": "50% 32%", "Porur": "50% 60%", "Guindy": "50% 50%", "Besant Nagar": "28% 50%", "Velachery": "45% 50%", "Tiruvanmiyur": "78% 50%", "OMR": "50% 40%", "Chrompet": "50% 55%", "Tambaram": "50% 55%", "Padur": "60% 55%", "Padur (HQ)": "60% 55%"};
+    const AIMG = {"Anna Nagar": "/_blob/e8fe7f145c157f1e0a4a2c3465496d4b", "Nungambakkam": "/_blob/f59add3c118d8e8c258a99f03b164b47", "T. Nagar": "/_blob/fbd529c9ad8b5f316713841f61bd06ef", "Mylapore": "/_blob/cf7e36fdf152772b2251144eb72295d3", "Porur": "/_blob/4d6c3642eacc758e031a00e5ff979c7d", "Guindy": "/_blob/4db524f3a7300be3d6b45bb4543f7061", "Besant Nagar": "/_blob/739389abe220b004307abe86a1ae81cc", "Velachery": "/_blob/dac38b48b0d448689b8d6cb4de340721", "Tiruvanmiyur": "/_blob/739389abe220b004307abe86a1ae81cc", "OMR": "/_blob/bf0c7ab2efc426f10aa6e6966beb8c5a", "Chrompet": "/_blob/8ab981dab17357c7bdceb80d4fa5767d", "Tambaram": "/_blob/d0629521327eb16ee92a6a666e521af0", "Padur": "/_blob/f3a92dfca7c92976e7b8321a2c4a5ab2", "Padur (HQ)": "/_blob/f3a92dfca7c92976e7b8321a2c4a5ab2"};
+    const A = [
+      ['Anna Nagar', 'Well-planned residential', 56, 9, 1, 'Hospital visits'],
+      ['Nungambakkam', 'Central residential & office zone', 70, 15, 1, 'Business meetings'],
+      ['T. Nagar', 'Prime shopping & commercial hub', 64, 24, 1, 'Wedding shopping'],
+      ['Mylapore', 'Cultural & traditional locality', 78, 25, 1, 'Temple visits'],
+      ['Porur', 'West Chennai residential & IT', 34, 23, 0, 'Office commute'],
+      ['Guindy', 'Business & transit hub', 61, 33, 0, 'Airport runs'],
+      ['Besant Nagar', 'Coastal residential & leisure zone', 82, 35, 1, 'Evenings out'],
+      ['Velachery', 'Busy residential & transit hub', 60, 40, 1, 'Daily errands'],
+      ['Tiruvanmiyur', 'Coastal residential locality', 77, 40, 0, 'Family trips'],
+      ['OMR', 'IT corridor & tech hub', 65, 59, 1, 'Office commute'],
+      ['Chrompet', 'South-west residential hub', 30, 50, 0, 'Airport runs'],
+      ['Tambaram', 'Southern gateway & transit hub', 10, 58, 0, 'Outstation starts'],
+      ['Padur (HQ)', 'Our base on OMR', 64, 90, 1, 'Monthly drivers']
+    ];
+    const areas = A.map(([name, desc, x, y, fast, use]) => {
+      const on = this.state.area === name;
+      return {
+        name, desc, use, on, img: AIMG[name], pos: APOS[name] || "50% 50%",
+        href: name === 'OMR' ? 'AreaOMR.dc.html' : 'AreaOMR.dc.html',
+        zone: fast ? 'High demand' : 'Book ahead',
+        eta: fast ? '20–30 min' : 'Book ahead',
+        etaShort: fast ? '20–30 min' : 'Book ahead',
+        pick: () => this.setState({ area: name }),
+        dotStyle: 'display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:' + (fast ? '#1A9E50' : '#F29B00'),
+        pinStyle: 'position:absolute;left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);' + (on ? 'background:#000;color:#fff;border:0;z-index:2' : 'background:#fff;color:#000;border:1px solid #DDDDDD')
+      };
+    });
+    const s = areas.find(a => a.on) || areas[9];
+    const sel = { img: s.img, pos: s.pos, name: s.name, desc: s.desc, zone: s.zone, eta: s.eta, use: s.use, href: s.href, zoneBg: s.zone === 'High demand' ? '#D6F2E0' : '#FFE7B8' };
+    const routes = [
+      { to: 'Pondicherry', km: '~150 km', price: 'one-way ₹1,800' }, { to: 'Bengaluru', km: '~350 km', price: 'round trip ₹1,500/day' }, { to: 'Tirupati', km: '~140 km', price: 'one-way ₹1,800' },
+      { to: 'Vellore', km: '~140 km', price: 'one-way ₹1,800' }, { to: 'Trichy', km: '~330 km', price: 'round trip ₹1,500/day' }, { to: 'Madurai', km: '~460 km', price: 'round trip ₹1,500/day' },
+      { to: 'Coimbatore', km: '~500 km', price: 'round trip ₹1,500/day' }, { to: 'Velankanni', km: '~320 km', price: 'round trip ₹1,500/day' }
+    ];
+    return { areas, sel, routes };
+  }
+}
+</script>
+</body>
+</html>

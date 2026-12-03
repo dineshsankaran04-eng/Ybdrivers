@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog — YBDrivers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.post-card img{transition:transform .4s ease}.post-card:hover img{transform:scale(1.04)}.post-card .post-arrow{display:inline-block;transition:transform .2s ease}.post-card:hover .post-arrow{transform:translateX(4px)}
+@media (prefers-reduced-motion: reduce){.post-card img,.post-card .post-arrow{transition:none}}
+.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
+<div style="position: sticky; top: 0; z-index: 20"><dc-import name="Header" active="blog" hint-size="100%,88px"></dc-import></div>
+
+<section style="padding: 64px 0 40px">
+<div class="wrap">
+<h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 12px">Driving guides for Chennai</h1>
+<p style="margin: 0; color: #5E5E5E; font-size: 19px">Practical tips on prices, road trips, safety and owning a car in Chennai.</p>
+</div>
+</section>
+
+<section style="padding: 0 0 48px">
+<div class="wrap">
+<a href="BlogCost.dc.html" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; text-decoration: none; color: #000">
+<img src="/_blob/bf0c7ab2efc426f10aa6e6966beb8c5a" alt="A YB acting driver at the wheel" style="flex: 1 1 520px; min-width: 0; height: 380px; border-radius: 24px; object-fit: cover; object-position: 50% 40%; display: block">
+<div style="flex: 1 1 400px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; background: #53FD97; padding: 4px 10px; border-radius: 999px">Pricing guide</span>
+<h2 style="font-size: 36px; font-weight: 800; line-height: 1.15; margin: 14px 0 10px">How much does an acting driver cost in Chennai?</h2>
+<p style="margin: 0 0 12px; color: #4B4B4B">Hourly, daily, outstation and monthly prices explained, plus what's included and what you pay separately.</p>
+<span style="font-size: 14px; color: #5E5E5E">Updated December 2026 · 6 min read</span>
+</div>
+</a>
+</div>
+</section>
+
+<section style="padding: 0 0 88px">
+<div class="wrap">
+<div role="tablist" aria-label="Topics" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a href="{{p.href}}" class="post-card" style="text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 12px">
+<span style="position: relative; display: block; border-radius: 18px; overflow: hidden">
+<img src="{{p.img}}" alt="{{p.alt}}" loading="lazy" style="width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: {{p.pos}}; display: block">
+<span style="position: absolute; left: 12px; top: 12px; background: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">{{p.cat}}</span>
+</span>
+<span style="font-size: 13px; font-weight: 600; color: #5E5E5E">{{p.mins}} min read · Updated December 2026</span>
+<h3 style="font-size: 20px; font-weight: 800; line-height: 1.25">{{p.t}}</h3>
+<span style="font-size: 15px; color: #4B4B4B; line-height: 1.55">{{p.d}}</span>
+<span style="font-weight: 600; font-size: 15px">Read guide <span class="post-arrow" aria-hidden="true">→</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All' }; }
+  renderVals() {
+    const P = [
+      { t: 'Chennai to Tirupati in your own car: route, timings and tips', d: 'The route, the ghat road, when to leave and what a driver costs for the day.', cat: 'Road trips', mins: 7, href: 'BlogTirupati.dc.html', img: '/_blob/cf7e36fdf152772b2251144eb72295d3', pos: '50% 30%', alt: 'Temple gopuram street' },
+      { t: 'Chennai to Pondicherry on ECR: the perfect weekend drive', d: 'Best stops on the East Coast Road and how to plan a relaxed weekend.', cat: 'Road trips', mins: 6, href: 'BlogPondy.dc.html', img: '/_blob/739389abe220b004307abe86a1ae81cc', pos: '35% 50%', alt: 'Car on a coastal road by the beach' },
+      { t: 'Hiring a monthly driver in Chennai: what to check before you sign', d: 'Documents, test drive, hours, leave cover and private hire vs a service.', cat: 'Monthly drivers', mins: 6, href: 'BlogMonthly.dc.html', img: '/_blob/426ee883b43769421d1cdc09b91c73c6', pos: '50% 50%', alt: 'Driver waiting by an SUV at an apartment gate' },
+      { t: 'Driving home after a party: why an acting driver beats a cab', d: 'Get home safely in your own car, with what it costs on a party night.', cat: 'Safety', mins: 5, href: 'BlogParty.dc.html', img: '/_blob/efa02789566e5c7ee5d8cfc2fac8f00c', pos: '50% 50%', alt: 'Evening event drop-off with a valet' },
+      { t: 'Valet parking checklist for wedding halls in Chennai', d: 'Site visit, peak arrivals, key handling and what wedding valet costs.', cat: 'Business', mins: 6, href: 'BlogValet.dc.html', img: '/_blob/39c302ca70f592d34d67ed4f1b9967fd', pos: '50% 45%', alt: 'Decorated wedding hall entrance' },
+      { t: 'How we verify every YB driver, step by step', d: 'The five checks every driver clears, and what happens on every trip.', cat: 'Safety', mins: 5, href: 'BlogVerify.dc.html', img: '/_blob/eac7970d1198f2b0f5e71123d1bebfea', pos: '50% 40%', alt: 'Supervisor checking a driver ID card' },
+      { t: 'Taking elderly parents to hospital appointments without stress', d: 'Plan around waiting times, drop-offs and regular check-ups.', cat: 'Monthly drivers', mins: 5, href: 'BlogElderly.dc.html', img: '/_blob/1936fd934746e6e133b1ddebb3ae1535', pos: '50% 50%', alt: 'Driver helping an elderly couple at a hospital' },
+      { t: 'Driving home for Pongal: planning a smooth outstation trip', d: 'Beat the festival rush, pick your route and plan a relaxed drive home.', cat: 'Road trips', mins: 5, href: 'BlogPongal.dc.html', img: '/_blob/25444dc8fc914e1684465ad6563cf10e', pos: '50% 55%', alt: 'Family car on an open highway' }
+    ];
+    const C = ['All', 'Road trips', 'Safety', 'Monthly drivers', 'Business'];
+    const cur = this.state.cat;
+    const cats = C.map(label => ({ label, on: label === cur, pick: () => this.setState({ cat: label }),
+      style: 'min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (label === cur ? 'background:#000;color:#fff;border:1px solid #000' : 'background:#fff;color:#000;border:1px solid #DDDDDD') }));
+    return { cats, posts: cur === 'All' ? P : P.filter(p => p.cat === cur) };
+  }
+}
+</script>
+</body>
+</html>
