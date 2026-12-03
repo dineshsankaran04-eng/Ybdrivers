@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Blog post (shared article template)</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
@@ -15,7 +16,7 @@
 <article>
 <header style="padding: 40px 0 32px">
 <div style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5E5E; margin-bottom: 20px"><a href="Main.dc.html" style="color: #5E5E5E">Home</a> / <a href="Blog.dc.html" style="color: #5E5E5E">Blog</a> / <span style="color: #000">{{p.cat}}</span></nav>
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5E5E; margin-bottom: 20px"><a class="yb-link" href="Main.dc.html" style="color: #5E5E5E">Home</a> / <a class="yb-link" href="Blog.dc.html" style="color: #5E5E5E">Blog</a> / <span style="color: #000">{{p.cat}}</span></nav>
 <span style="font-size: 13px; font-weight: 700; background: #53FD97; padding: 4px 10px; border-radius: 999px">{{p.cat}}</span>
 <h1 style="font-family: Manrope, Inter, sans-serif; letter-spacing: -0.02em; font-size: 46px; font-weight: 800; line-height: 1.1; margin: 16px 0 16px">{{p.title}}</h1>
 <p style="margin: 0 0 20px; font-size: 20px; line-height: 1.6; color: #4B4B4B">{{p.desc}}</p>
@@ -28,9 +29,9 @@
 </div>
 
 <div class="art" style="max-width: 760px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-<div role="note" style="background: #000; color: #fff; border-radius: 20px; padding: 28px; margin-bottom: 32px">
+<div role="note" style="background: #000; color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 32px">
 <p style="margin: 0 0 12px; color: #53FD97; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Quick answer</p>
-<ul style="margin: 0; padding-left: 20px; color: #fff; font-size: 17px; line-height: 1.7"><sc-for list="{{p.quick}}" as="q" hint-placeholder-count="3"><li><sc-for list="{{q.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}" style="color: #53FD97; font-weight: 600">{{g.tx}}</a></sc-if></sc-for></li></sc-for></ul>
+<ul style="margin: 0; padding-left: 20px; color: #fff; font-size: 17px; line-height: 1.7"><sc-for list="{{p.quick}}" as="q" hint-placeholder-count="3"><li><sc-for list="{{q.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a class="yb-link" href="{{g.href}}" style="color: #53FD97; font-weight: 600">{{g.tx}}</a></sc-if></sc-for></li></sc-for></ul>
 </div>
 
 <nav aria-label="In this guide" style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px">
@@ -45,14 +46,14 @@
 <sc-if value="{{b.isUl}}" hint-placeholder-val="{{false}}"><ul><sc-for list="{{b.items}}" as="it" hint-placeholder-count="3"><li><sc-for list="{{it.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.tx}}</sc-if><sc-if value="{{g.bold}}" hint-placeholder-val="{{false}}"><strong>{{g.tx}}</strong></sc-if><sc-if value="{{g.link}}" hint-placeholder-val="{{false}}"><a href="{{g.href}}">{{g.tx}}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
 <sc-if value="{{b.isTable}}" hint-placeholder-val="{{false}}"><div style="overflow-x: auto"><table class="tbl"><thead><tr><sc-for list="{{b.head}}" as="h" hint-placeholder-count="2"><th scope="col">{{h}}</th></sc-for></tr></thead><tbody><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="2"><td>{{c}}</td></sc-for></tr></sc-for></tbody></table></div></sc-if>
 <sc-if value="{{b.isTip}}" hint-placeholder-val="{{false}}"><div style="background: #EAFBF1; border-radius: 16px; padding: 18px 20px; margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #0E5C34"><strong>Tip:</strong> {{b.text}}</div></sc-if>
-<sc-if value="{{b.isCta}}" hint-placeholder-val="{{false}}"><div style="background: #000; color: #fff; border-radius: 20px; padding: 26px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between"><div style="flex: 1 1 300px"><strong style="display: block; font-family: Manrope, Inter, sans-serif; font-size: 21px; margin-bottom: 4px">{{b.title}}</strong><span style="color: #BDBDBD; font-size: 15px">{{b.text}}</span></div><a href="{{b.href}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #53FD97; color: #000; font-weight: 600; text-decoration: none">{{b.label}}</a></div></sc-if>
+<sc-if value="{{b.isCta}}" hint-placeholder-val="{{false}}"><div style="background: #000; color: #fff; border-radius: 24px; padding: 26px; margin: 28px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between"><div style="flex: 1 1 300px"><strong style="display: block; font-family: Manrope, Inter, sans-serif; font-size: 21px; margin-bottom: 4px">{{b.title}}</strong><span style="color: #BDBDBD; font-size: 15px">{{b.text}}</span></div><a class="yb-btn yb-btn--green" href="{{b.href}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #53FD97; color: #000; font-weight: 600; text-decoration: none">{{b.label}}</a></div></sc-if>
 </sc-for>
 
 <h2 id="faq">Frequently asked questions</h2>
 <div style="border-top: 1px solid #EBEBEB; margin-bottom: 48px">
 <sc-for list="{{p.faqs}}" as="f" hint-placeholder-count="3">
 <details style="border-bottom: 1px solid #EBEBEB; padding: 4px 0">
-<summary style="cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 18px; line-height: 1.4">{{f.q}}</summary>
+<summary class="yb-faq-q" style="cursor: pointer; padding: 14px 0; font-weight: 600; font-size: 18px; line-height: 1.4">{{f.q}}</summary>
 <p style="margin: 0 0 18px">{{f.a}}</p>
 </details>
 </sc-for>
@@ -65,7 +66,7 @@
 <h2 style="font-family: Manrope, Inter, sans-serif; letter-spacing: -0.02em; font-size: 26px; font-weight: 800; margin: 0 0 20px">Keep reading</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <sc-for list="{{p.related}}" as="r" hint-placeholder-count="3">
-<a href="{{r.href}}" style="background: #fff; border-radius: 18px; overflow: hidden; text-decoration: none; color: #000; display: flex; flex-direction: column">
+<a class="yb-card-link yb-card-link--boxed" href="{{r.href}}" style="background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: #000; display: flex; flex-direction: column">
 <img src="{{r.img}}" alt="" style="width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: {{r.pos}}; display: block">
 <span style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E5E">{{r.cat}} · {{r.mins}} min read</span><strong style="font-family: Manrope, Inter, sans-serif; font-size: 18px; line-height: 1.3">{{r.title}}</strong></span>
 </a>

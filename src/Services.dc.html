@@ -4,19 +4,28 @@
 <meta charset="utf-8">
 <title>Services &amp; Pricing — YBDrivers</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff}
-a{color:#000}a:hover{color:#333}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
-.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+a{color:#000}a:hover{color:#222}
+.fit-car{transition:left .6s cubic-bezier(.4,0,.2,1)}
+.fit-progress{transition:width .6s cubic-bezier(.4,0,.2,1)}
+.fit-compare[open] .fit-chev{transform:rotate(45deg)}
+.fit-chev{display:inline-block;transition:transform .2s ease;font-size:18px}
+.fit-compare summary::-webkit-details-marker{display:none}
+.fit-compare summary{list-style:none}
+@media (max-width:700px){
+  .fit-stops{gap:6px!important}
+  .fit-stop{padding:12px 6px!important;min-height:56px!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+  .fit-need,.fit-svc{display:none!important}
+  .fit-scale{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
+  .fit-road{height:48px!important}
+  .fit-panel>div{padding:24px!important;border-radius:16px!important}
+}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #EBEBEB;font-size:15px}
 </style>
 </helmet>
@@ -36,13 +45,13 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16p
 <span id="city" style="position: relative; top: -96px; display: block"></span><span id="outstation" style="position: relative; top: -96px; display: block"></span><span id="monthly" style="position: relative; top: -96px; display: block"></span><span id="valet" style="position: relative; top: -96px; display: block"></span>
 <div role="tablist" aria-label="Services" style="display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #EBEBEB; margin-bottom: 40px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+<button class="yb-tab" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
 </sc-for>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<img src="{{cur.img}}" alt="{{cur.photo}}" style="height: 320px; border-radius: 20px; width: 100%; object-fit: cover; display: block">
+<img src="{{cur.img}}" alt="{{cur.photo}}" style="height: 320px; border-radius: 24px; width: 100%; object-fit: cover; display: block">
 <div>
 <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 10px">{{cur.title}}</h2>
 <p style="margin: 0; color: #4B4B4B; font-size: 18px">{{cur.body}}</p>
@@ -71,20 +80,78 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16p
 <div style="border: 1px solid #DDDDDD; border-radius: 12px; overflow: hidden">
 <sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #EBEBEB; font-size: 15px"><span style="color: #4B4B4B">{{r.k}}</span><strong>{{r.v}}</strong></div></sc-for>
 </div>
-<a href="https://wa.me/919884467150?text=Hi%2C%20I%27d%20like%20to%20book" class="pill" style="background: #000; color: #fff">Book {{cur.short}}</a>
-<a href="tel:+919884467150" class="pill" style="background: #F3F3F3; color: #000">Call for a quote</a>
+<a href="https://wa.me/919884467150?text=Hi%2C%20I%27d%20like%20to%20book" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Book {{cur.short}}</a>
+<a href="tel:+919884467150" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">Call for a quote</a>
 <p style="margin: 0; font-size: 13px; color: #5E5E5E; text-align: center">{{cur.note}}</p>
-<a href="{{cur.guideHref}}" style="display: block; text-align: center; font-size: 14px; font-weight: 600; color: #0E5C34">{{cur.guideLabel}} →</a>
+<a class="yb-link" href="{{cur.guideHref}}" style="display: block; text-align: center; font-size: 14px; font-weight: 600; color: #0E5C34">{{cur.guideLabel}} →</a>
 </aside>
 </div>
 </div>
 </section>
 
-<!-- Comparison -->
-<section style="background: #F7F7F7; padding: 72px 0">
+<!-- Service finder -->
+<section class="fit" style="background: #F7F7F7; padding: 80px 0">
 <div class="wrap">
-<h2 style="font-size: 36px; font-weight: 800; margin-bottom: 24px">Which service is right for you?</h2>
-<div class="card" style="overflow-x: auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 32px">
+<div style="max-width: 640px">
+<p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0E5C34">Service finder</p>
+<h2 style="font-size: 36px; font-weight: 800; line-height: 1.15">Which service is right for you?</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #4B4B4B">Pick how long you need a driver. The car drives to the service that fits, with its price and what to expect.</p>
+</div>
+</div>
+
+<div class="fit-route">
+<div class="fit-road" aria-hidden="true" style="position: relative; height: 56px; background: #000; border-radius: 999px; margin-bottom: 14px; overflow: hidden">
+<div style="position: absolute; left: 24px; right: 24px; top: 50%; height: 0; border-top: 2px dashed #3A3A3A"></div>
+<div class="fit-progress" style="{{fitProgress}}"></div>
+<sc-for list="{{fitStops}}" as="s" hint-placeholder-count="4"><span style="{{s.marker}}"></span></sc-for>
+<div class="fit-car" style="{{fitCar}}">
+<svg width="52" height="28" viewBox="0 0 52 28" fill="none" aria-hidden="true"><path d="M6 19v-5.5c0-1.2.7-2.2 1.8-2.6l5.4-2.1 5.2-5.1C19.3 2.6 20.5 2 21.8 2h11.6c1.3 0 2.5.5 3.4 1.5l5.6 6.1 4.4 1.2c1.5.4 2.6 1.8 2.6 3.4V19c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2z" fill="#53FD97"></path><path d="M20.5 9.5l3.2-4h7.6l3.7 4z" fill="#000"></path><circle cx="15" cy="21" r="4.5" fill="#000" stroke="#53FD97" stroke-width="2"></circle><circle cx="38" cy="21" r="4.5" fill="#000" stroke="#53FD97" stroke-width="2"></circle></svg>
+</div>
+</div>
+<div role="tablist" aria-label="How long do you need a driver?" class="fit-stops" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{fitStops}}" as="s" hint-placeholder-count="4">
+<button type="button" role="tab" class="yb-chip fit-stop" aria-selected="{{s.on}}" aria-controls="fit-panel" onClick="{{s.pick}}" style="{{s.style}}">
+<span class="fit-scale" style="{{s.scaleStyle}}">{{s.scale}}</span>
+<strong class="fit-need" style="font-size: 16px; line-height: 1.3; font-weight: 700">{{s.need}}</strong>
+<span class="fit-svc" style="{{s.svcStyle}}">{{s.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div id="fit-panel" role="tabpanel" aria-live="polite" class="fit-panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; margin-top: 24px">
+<div style="background: #000; color: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; background: #141414; color: #53FD97; border: 1px solid #262626; padding: 4px 12px; border-radius: 999px">Best match for "{{fit.need}}"</span>
+<h3 style="font-size: 32px; font-weight: 800; line-height: 1.15">{{fit.label}}</h3>
+<div>
+<div style="font-size: 13px; color: #BDBDBD; margin-bottom: 4px">Starts from</div>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px"><span style="font-family: Manrope, Inter, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #53FD97">{{fit.from}}</span><span style="font-size: 16px; color: #BDBDBD">{{fit.unit}}</span></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BDBDBD">{{fit.best}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px">
+<a href="{{fit.href}}" class="pill yb-btn yb-btn--white" style="background: #fff; color: #000">See prices &amp; details <span class="yb-arrow">→</span></a>
+<a href="Main.dc.html#top" class="pill yb-btn yb-btn--green" style="background: #53FD97; color: #000">Get your exact fare</a>
+</div>
+</div>
+<div style="background: #fff; border: 1px solid #EBEBEB; border-radius: 24px; padding: 8px 24px; display: flex; flex-direction: column">
+<sc-for list="{{fitFacts}}" as="x" hint-placeholder-count="4">
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #EBEBEB">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #EAFBF1; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5C34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.icon}}"></path></svg>
+</span>
+<div style="min-width: 0"><div style="font-size: 13px; font-weight: 600; color: #5E5E5E">{{x.k}}</div><div style="font-size: 17px; font-weight: 600; line-height: 1.4; margin-top: 2px">{{x.v}}</div></div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0">
+<sc-for list="{{fit.uses}}" as="u" hint-placeholder-count="4"><span style="font-size: 13px; font-weight: 600; background: #F3F3F3; padding: 6px 12px; border-radius: 999px">{{u.t}}</span></sc-for>
+</div>
+</div>
+</div>
+
+<details class="fit-compare" style="margin-top: 24px">
+<summary class="yb-faq-q" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #DDDDDD; background: #fff; font-weight: 600; font-size: 15px; cursor: pointer">Compare all four side by side <span class="fit-chev" aria-hidden="true">+</span></summary>
+<div class="card" style="overflow-x: auto; margin-top: 16px">
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Within city</th><th scope="col">Outstation</th><th scope="col">Monthly driver</th><th scope="col">Valet</th></tr></thead>
 <tbody>
@@ -96,6 +163,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 16p
 </tbody>
 </table>
 </div>
+</details>
 </div>
 </section>
 
@@ -168,7 +236,50 @@ class Component extends DCLogic {
       label: s.label, on: k === i, pick: () => this.setState({ i: k }),
       style: 'background:none;border:0;border-bottom:3px solid ' + (k === i ? '#000' : 'transparent') + ';min-height:52px;padding:0 16px;font:inherit;font-size:16px;font-weight:' + (k === i ? '700' : '500') + ';color:' + (k === i ? '#000' : '#5E5E5E') + ';cursor:pointer'
     }));
-    return { tabs, cur: S[i] };
+    const P = {
+      clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+      zap: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+      user: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4',
+      calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'
+    };
+    const F = [
+      { scale: 'Hours', need: 'A few hours in town', label: 'Within city', href: 'Services.dc.html#city', from: '₹500', unit: '/ first 5 hrs',
+        best: 'Errands, meetings, hospital visits, airport runs and getting home safely after a night out.',
+        billed: 'By the hour, 5 hours minimum', ready: '20–30 min in high-demand areas', same: 'On request', length: 'A few hours to a full day' },
+      { scale: 'Days', need: 'A trip out of Chennai', label: 'Outstation', href: 'Services.dc.html#outstation', from: '₹1,500', unit: '/ day, round trip',
+        best: 'One-way or round trips across South India. Your driver stays with you for the whole journey.',
+        billed: 'Per day, or one-way up to 250 km', ready: 'Book in advance', same: 'Yes, for the whole trip', length: 'One day to a week or more' },
+      { scale: 'Months', need: 'A driver every day', label: 'Monthly driver', href: 'Services.dc.html#monthly', from: '₹24,000', unit: '/ month',
+        best: 'Office commutes, school runs and helping parents get around, with the same driver 26 days a month.',
+        billed: 'Per month, 10 or 12 hours a day', ready: 'Book in advance', same: 'Yes, every working day', length: 'Month after month' },
+      { scale: 'One event', need: 'Drivers for an event', label: 'Valet parking', href: 'Services.dc.html#valet', from: '₹600', unit: '/ driver',
+        best: 'Weddings, receptions and corporate events. A supervisor for every 10 drivers keeps parking smooth.',
+        billed: 'Per driver, per event (5 hours)', ready: 'Book in advance', same: 'A supervised team', length: 'One event, many drivers' }
+    ];
+    const f = this.state.fit ?? 0;
+    const pos = (k) => (12.5 + k * 25);
+    const fitStops = F.map((x, k) => {
+      const on = k === f;
+      return {
+        scale: x.scale, need: x.need, label: x.label, on, pick: () => this.setState({ fit: k }),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:16px;border-radius:16px;font:inherit;text-align:left;cursor:pointer;' +
+          (on ? 'background:#000;color:#fff;border:1px solid #000' : 'background:#fff;color:#000;border:1px solid #EBEBEB'),
+        scaleStyle: 'font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:' + (on ? '#53FD97' : '#0E5C34'),
+        svcStyle: 'margin-top:auto;font-size:13px;font-weight:500;color:' + (on ? '#BDBDBD' : '#5E5E5E'),
+        marker: 'position:absolute;top:50%;left:' + pos(k) + '%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:' + (k <= f ? '#53FD97' : '#3A3A3A')
+      };
+    });
+    const cur = F[f];
+    const fit = Object.assign({}, cur, { uses: S[f].uses.slice(0, 4).map((t) => ({ t })) });
+    const fitFacts = [
+      { k: 'How long', v: cur.length, icon: P.calendar },
+      { k: 'How you pay', v: cur.billed, icon: P.clock },
+      { k: 'How soon', v: cur.ready, icon: P.zap },
+      { k: 'Same driver?', v: cur.same, icon: P.user }
+    ];
+    const fitCar = 'position:absolute;top:50%;left:' + pos(f) + '%;transform:translate(-50%,-50%);display:flex';
+    const fitProgress = 'position:absolute;left:0;top:0;bottom:0;width:' + pos(f) + '%;background:rgba(83,253,151,.14)';
+    return { tabs, cur: S[i], fitStops, fit, fitFacts, fitCar, fitProgress };
   }
 }
 </script>

@@ -4,19 +4,14 @@
 <meta charset="utf-8">
 <title>Acting Driver in OMR, Chennai — YBDrivers</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff}
-a{color:#000}a:hover{color:#333}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
-.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+a{color:#000}a:hover{color:#222}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
@@ -24,15 +19,15 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
 
 <section style="padding: 32px 0 64px">
 <div class="wrap">
-<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5E5E; margin-bottom: 24px"><a href="Main.dc.html" style="color: #5E5E5E">Home</a> / <a href="Locations.dc.html" style="color: #5E5E5E">Locations</a> / <span style="color: #000">OMR</span></nav>
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5E5E5E; margin-bottom: 24px"><a class="yb-link" href="Main.dc.html" style="color: #5E5E5E">Home</a> / <a class="yb-link" href="Locations.dc.html" style="color: #5E5E5E">Locations</a> / <span style="color: #000">OMR</span></nav>
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 14px; display: inline-flex; gap: 8px; align-items: center; background: #D6F2E0; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1A9E50"></span>High-demand area · drivers reach you in 20–30 min</p>
 <h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 16px">Acting driver in OMR, Chennai</h1>
 <p style="margin: 0 0 28px; color: #4B4B4B; font-size: 19px">OMR is home. Our base is in Padur and many of our drivers live along the IT corridor, so we're closest to you here, from Thoraipakkam to Kelambakkam.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a href="https://wa.me/919884467150?text=Hi%2C%20I%20need%20a%20driver%20in%20OMR" class="pill" style="background: #000; color: #fff">Book a driver in OMR</a>
-<a href="Services.dc.html" class="pill" style="background: #F3F3F3; color: #000">See prices</a>
+<a href="https://wa.me/919884467150?text=Hi%2C%20I%20need%20a%20driver%20in%20OMR" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Book a driver in OMR</a>
+<a href="Services.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">See prices</a>
 </div>
 </div>
 <img src="/_blob/bf0c7ab2efc426f10aa6e6966beb8c5a" alt="YB driver at the wheel on OMR with a passenger working in the back" style="flex: 1 1 420px; min-width: 0; height: 400px; border-radius: 24px; width: 100%; object-fit: cover; display: block">
@@ -68,7 +63,7 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
 <div style="flex: 1 1 420px; min-width: 0">
 <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 10px">Prices in OMR</h2>
 <p style="margin: 0 0 20px; color: #4B4B4B">Same published prices across Chennai. No extra charge for OMR pickups.</p>
-<a href="Services.dc.html" style="font-weight: 600">Full pricing for all services →</a>
+<a class="yb-link" href="Services.dc.html" style="font-weight: 600">Full pricing for all services →</a>
 </div>
 <div class="card" style="flex: 1 1 420px; min-width: 0; padding: 8px 0">
 <sc-for list="{{prices}}" as="p" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #EBEBEB"><span>{{p.k}}</span><strong>{{p.v}}</strong></div></sc-for>
@@ -95,20 +90,20 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
 <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 16px">OMR questions</h2>
 <sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
 <div style="border-bottom: 1px solid #EBEBEB">
-<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; padding: 16px 0; font: inherit; font-weight: 600; font-size: 17px; color: #000; text-align: left; cursor: pointer">{{f.q}}<span aria-hidden="true" style="font-size: 22px">{{f.icon}}</span></button>
+<button class="yb-faq-q" type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; padding: 16px 0; font: inherit; font-weight: 600; font-size: 17px; color: #000; text-align: left; cursor: pointer">{{f.q}}<span aria-hidden="true" style="font-size: 22px">{{f.icon}}</span></button>
 <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 20px; color: #4B4B4B">{{f.a}}</p></sc-if>
 </div>
 </sc-for>
 <div style="margin-top: 40px">
 <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 12px">Helpful guides</h3>
-<ul style="margin: 0 0 28px; padding-left: 20px; line-height: 1.9; font-size: 16px"><li><a href="BlogMonthly.dc.html" style="color: #0E5C34">Hiring a monthly driver for your OMR commute</a></li><li><a href="BlogParty.dc.html" style="color: #0E5C34">Getting home safely after a night out on ECR</a></li><li><a href="BlogCost.dc.html" style="color: #0E5C34">What an acting driver costs in Chennai</a></li><li><a href="BlogPondy.dc.html" style="color: #0E5C34">Weekend drive from OMR to Pondicherry</a></li></ul>
+<ul style="margin: 0 0 28px; padding-left: 20px; line-height: 1.9; font-size: 16px"><li><a class="yb-link" href="BlogMonthly.dc.html" style="color: #0E5C34">Hiring a monthly driver for your OMR commute</a></li><li><a class="yb-link" href="BlogParty.dc.html" style="color: #0E5C34">Getting home safely after a night out on ECR</a></li><li><a class="yb-link" href="BlogCost.dc.html" style="color: #0E5C34">What an acting driver costs in Chennai</a></li><li><a class="yb-link" href="BlogPondy.dc.html" style="color: #0E5C34">Weekend drive from OMR to Pondicherry</a></li></ul>
 <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 12px">Nearby areas</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="Locations.dc.html" class="pill" style="background: #F3F3F3; color: #000; min-height: 44px">Velachery</a>
-<a href="Locations.dc.html" class="pill" style="background: #F3F3F3; color: #000; min-height: 44px">Tiruvanmiyur</a>
-<a href="Locations.dc.html" class="pill" style="background: #F3F3F3; color: #000; min-height: 44px">Besant Nagar</a>
-<a href="Locations.dc.html" class="pill" style="background: #F3F3F3; color: #000; min-height: 44px">Medavakkam</a>
-<a href="Locations.dc.html" class="pill" style="background: #F3F3F3; color: #000; min-height: 44px">ECR</a>
+<a href="Locations.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000; min-height: 44px">Velachery</a>
+<a href="Locations.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000; min-height: 44px">Tiruvanmiyur</a>
+<a href="Locations.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000; min-height: 44px">Besant Nagar</a>
+<a href="Locations.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000; min-height: 44px">Medavakkam</a>
+<a href="Locations.dc.html" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000; min-height: 44px">ECR</a>
 </div>
 </div>
 </div>

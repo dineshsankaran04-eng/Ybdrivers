@@ -1,0 +1,268 @@
+/* ==========================================================================
+   YBDrivers design system  ·  v1.1 (shadcn-style interactions)
+   One stylesheet, linked by every page. Page files keep layout in inline
+   styles; everything that repeats (colours, radii, shadows, motion, and every
+   hover / press / focus state) lives here.
+   Full reference: the "Design System" board on the design canvas.
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root{
+  /* Brand */
+  --yb-green:#53FD97;        /* logo green: primary accent, CTAs on dark   */
+  --yb-green-hover:#6DFDA8;  /* green button hover (green at 90% on white)  */
+  --yb-green-deep:#0E5C34;   /* links and green text on white (8.1:1)       */
+  --yb-green-ink:#08361C;    /* text on green                               */
+  --yb-green-mid:#1A9E50;    /* status dots, icons                          */
+  --yb-mint:#EAFBF1;         /* tinted panels, hover wash                   */
+  --yb-mint-2:#D6F2E0;       /* borders on mint                             */
+
+  /* Neutrals */
+  --yb-ink:#000;             /* headings, primary buttons                   */
+  --yb-ink-hover:#1F1F1F;    /* primary button hover (ink at 90%)           */
+  --yb-text:#222;            /* long-form body                              */
+  --yb-text-2:#4B4B4B;       /* secondary text                              */
+  --yb-text-3:#5E5E5E;       /* meta, captions                              */
+  --yb-white:#fff;
+  --yb-surface-2:#F7F7F7;    /* table heads, quiet panels                   */
+  --yb-surface-3:#F3F3F3;    /* soft buttons, tiles                         */
+  --yb-surface-hover:#EBEBEB;/* soft button hover                           */
+  --yb-line:#EBEBEB;         /* dividers                                    */
+  --yb-line-strong:#DDDDDD;  /* input and chip borders                      */
+
+  /* Dark surfaces (footer, stats band) */
+  --yb-dark:#000;
+  --yb-dark-2:#141414;
+  --yb-dark-line:#262626;
+  --yb-dark-3:#3A3A3A;       /* dashes and idle markers on black */
+  --yb-on-dark:#fff;
+  --yb-on-dark-2:#BDBDBD;
+  --yb-on-dark-3:#8A8A8A;
+
+  /* Status */
+  --yb-warn:#F29B00;  --yb-warn-bg:#FFE7B8;
+  --yb-info:#3C6E8C;  --yb-info-bg:#CFE6F3;
+  --yb-error:#B42318;
+  --yb-sand:#F4F1EA;
+
+  /* Type */
+  --yb-font-display:Manrope,Inter,system-ui,sans-serif;
+  --yb-font-body:Inter,system-ui,sans-serif;
+
+  /* Radii: 4 steps only */
+  --yb-r-sm:12px;   /* inputs, small buttons, menu rows, dropdown options */
+  --yb-r-md:16px;   /* cards, tiles, card images                          */
+  --yb-r-lg:24px;   /* feature panels, hero and section images            */
+  --yb-r-pill:999px;/* buttons, chips, badges                             */
+
+  /* Elevation: shadcn scale. Depth comes from a 1px border first, shadow second. */
+  --yb-border:1px solid var(--yb-line);
+  --yb-sh-1:0 1px 2px 0 rgba(0,0,0,.05);                                    /* sm: cards, inputs   */
+  --yb-sh-2:0 4px 6px -1px rgba(0,0,0,.08),0 2px 4px -2px rgba(0,0,0,.06);  /* md: hovered card    */
+  --yb-sh-3:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);  /* lg: menus, popovers */
+  --yb-ring:0 0 0 3px rgba(0,0,0,.12);                                       /* field focus halo    */
+
+  /* Motion */
+  --yb-ease:cubic-bezier(.4,0,.2,1);
+  --yb-t-fast:.15s;
+  --yb-t-base:.2s;
+  --yb-t-slow:.3s;
+}
+
+/* ---------- 2. Base ------------------------------------------------------ */
+body{margin:0;background:var(--yb-white)}
+h1,h2,h3{font-family:var(--yb-font-display);letter-spacing:-0.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+::selection{background:var(--yb-green);color:var(--yb-ink)}
+a,button,summary,label,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--yb-ink);outline-offset:2px}
+
+/* ---------- 3. Layout helpers ------------------------------------------- */
+.card{background:var(--yb-white);border-radius:var(--yb-r-md);border:var(--yb-border);box-shadow:var(--yb-sh-1)}
+.photo{background:var(--yb-line);color:var(--yb-text-3);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+.hscroll{display:flex;gap:20px;overflow-x:auto;padding:8px 4px 20px;scroll-snap-type:x mandatory}
+
+/* ---------- 4. Buttons --------------------------------------------------
+   shadcn-style: the button never moves. Hover only shifts colour (fill at
+   90%), press dims slightly, keyboard focus gets a 2px ink ring with a gap.
+   .pill / .yb-btn            base shape (48px tall, pill radius)
+   .yb-btn--ink               black, the default primary
+   .yb-btn--green             logo green, primary on dark or for WhatsApp
+   .yb-btn--soft              grey, secondary on white
+   .yb-btn--white             white, secondary on dark or green
+   ------------------------------------------------------------------------ */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--yb-r-pill);font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.yb-btn,.pill{transition:background-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease),opacity var(--yb-t-fast) var(--yb-ease)}
+.yb-btn:active,.pill:active{opacity:.85}
+@media (hover:hover){
+  .yb-btn--ink:hover{background-color:var(--yb-ink-hover)!important;color:var(--yb-white)!important}
+  .yb-btn--green:hover{background-color:var(--yb-green-hover)!important;color:var(--yb-ink)!important}
+  .yb-btn--soft:hover{background-color:var(--yb-surface-hover)!important;color:var(--yb-ink)!important}
+  .yb-btn--white:hover{background-color:var(--yb-surface-3)!important;color:var(--yb-ink)!important}
+}
+.yb-btn--ink:focus-visible,.yb-btn--green:focus-visible,.yb-btn--soft:focus-visible{outline:2px solid var(--yb-ink);outline-offset:2px}
+.yb-btn--white:focus-visible{outline:2px solid var(--yb-white);outline-offset:2px}
+.yb-btn .yb-arrow,.pill .yb-arrow{display:inline-block;transition:transform var(--yb-t-base) var(--yb-ease)}
+@media (hover:hover){.yb-btn:hover .yb-arrow,.pill:hover .yb-arrow{transform:translateX(2px)}}
+
+/* Icon buttons: steppers, locate, hamburger */
+.yb-icon-btn{transition:background-color var(--yb-t-fast) var(--yb-ease),opacity var(--yb-t-fast) var(--yb-ease);cursor:pointer}
+.yb-icon-btn:active{opacity:.8}
+@media (hover:hover){
+  .yb-icon-btn--soft:hover{background-color:var(--yb-surface-hover)!important}
+  .yb-icon-btn--ink:hover{background-color:var(--yb-ink-hover)!important}
+}
+.yb-icon-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- 5. Chips, segments and tabs --------------------------------- */
+.yb-chip{transition:border-color var(--yb-t-fast) var(--yb-ease),background-color var(--yb-t-fast) var(--yb-ease)}
+.yb-chip:active{opacity:.85}
+@media (hover:hover){
+  .yb-chip[aria-selected="false"]:hover{background-color:var(--yb-surface-3)!important}
+  .yb-chip[aria-selected="true"]:hover{background-color:var(--yb-ink-hover)!important}
+}
+.yb-seg{transition:background-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+@media (hover:hover){
+  .yb-seg[aria-pressed="false"]:hover{background-color:rgba(255,255,255,.7)!important;color:var(--yb-ink)!important}
+}
+.yb-tab{transition:color var(--yb-t-fast) var(--yb-ease),border-color var(--yb-t-fast) var(--yb-ease),background-color var(--yb-t-fast) var(--yb-ease)}
+@media (hover:hover){
+  .yb-tab[aria-selected="false"]:hover{color:var(--yb-ink)!important}
+}
+
+/* ---------- 6. Header navigation ---------------------------------------- */
+.yb-navlink{transition:background-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+@media (hover:hover){
+  .yb-navlink:hover{background-color:var(--yb-surface-3)!important}
+  .yb-navlink[aria-current="page"]:hover{background-color:var(--yb-surface-hover)!important}
+}
+
+/* Hamburger: grey circle, turns black with a close (X) icon while open */
+.yb-menu summary{transition:background-color var(--yb-t-fast) var(--yb-ease)}
+.yb-menu summary::-webkit-details-marker{display:none}
+.yb-menu summary:active{opacity:.8}
+@media (hover:hover){.yb-menu summary:hover{background-color:var(--yb-surface-hover)!important}}
+.yb-menu .yb-ico-close{display:none}
+.yb-menu[open] summary{background-color:var(--yb-ink)!important}
+.yb-menu[open] summary svg{stroke:var(--yb-white)}
+.yb-menu[open] .yb-ico-open{display:none}
+.yb-menu[open] .yb-ico-close{display:inline}
+
+/* Mobile menu panel and rows */
+.yb-menu[open] .yb-menu-panel{animation:yb-drop var(--yb-t-base) var(--yb-ease)}
+@keyframes yb-drop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.yb-menu-panel{border:var(--yb-border);box-shadow:var(--yb-sh-3)!important}
+.yb-menu-item{position:relative;justify-content:space-between;gap:12px;transition:background-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+.yb-menu-item::after{content:"";width:7px;height:7px;flex:none;border-top:2px solid var(--yb-text-3);border-right:2px solid var(--yb-text-3);transform:rotate(45deg);opacity:0;transition:opacity var(--yb-t-fast) var(--yb-ease)}
+.yb-menu-item[aria-current="page"]{padding-left:26px!important}
+.yb-menu-item[aria-current="page"]::before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--yb-green-mid)}
+.yb-menu-item:active,.yb-menu-item:focus-visible{background-color:var(--yb-surface-3)!important;outline:0}
+.yb-menu-item:active::after,.yb-menu-item:focus-visible::after{opacity:1}
+@media (hover:hover){
+  .yb-menu-item:hover{background-color:var(--yb-surface-3)!important}
+  .yb-menu-item:hover::after{opacity:1}
+}
+.yb-menu-call{transition:background-color var(--yb-t-fast) var(--yb-ease)}
+.yb-menu-call:active{background-color:var(--yb-surface-hover)!important}
+@media (hover:hover){.yb-menu-call:hover{background-color:var(--yb-surface-hover)!important}}
+
+/* ---------- 7. Links ---------------------------------------------------- */
+.yb-link{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+.yb-link:hover,.yb-link:focus-visible{text-decoration-color:currentColor}
+.yb-link:active{opacity:.7}
+footer .yb-link:hover,footer .yb-link:focus-visible{color:var(--yb-on-dark)!important}
+.art a{text-decoration-thickness:1px;text-underline-offset:3px;transition:color var(--yb-t-fast) var(--yb-ease),text-decoration-color var(--yb-t-fast) var(--yb-ease)}
+.art a:hover{text-decoration-thickness:2px}
+
+/* ---------- 8. Clickable cards ------------------------------------------
+   shadcn-style: cards stay put. Hover darkens the 1px border, adds a soft
+   md shadow on boxed cards, turns the title deep green and nudges the arrow.
+   .yb-card-link            any card that is a link
+   .yb-card-link--boxed     white card with border and shadow
+   .yb-media                frame around a card image
+   ------------------------------------------------------------------------ */
+.yb-card-link{transition:box-shadow var(--yb-t-base) var(--yb-ease),border-color var(--yb-t-base) var(--yb-ease),background-color var(--yb-t-base) var(--yb-ease)}
+.yb-card-link--boxed{border:var(--yb-border)}
+.yb-card-link .yb-media{overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.yb-card-link img{transition:opacity var(--yb-t-base) var(--yb-ease)}
+.yb-card-link .yb-arrow,.yb-card-link h3,.yb-card-link strong:first-child{transition:transform var(--yb-t-base) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+.yb-card-link .yb-arrow{display:inline-block}
+@media (hover:hover){
+  .yb-card-link--boxed:hover{border-color:var(--yb-line-strong);box-shadow:var(--yb-sh-2)!important}
+  .yb-card-link:hover img{opacity:.92}
+  .yb-card-link:hover .yb-arrow{transform:translateX(3px)}
+  .yb-card-link:hover strong:first-child,.yb-card-link:hover h3{color:var(--yb-green-deep)}
+}
+.yb-card-link:focus-visible{outline:2px solid var(--yb-ink);outline-offset:3px}
+
+/* Home: service tiles. Grey at rest; hover turns white with a hairline border. */
+.svc-tile{border:1px solid transparent;transition:background-color var(--yb-t-base) var(--yb-ease),border-color var(--yb-t-base) var(--yb-ease),box-shadow var(--yb-t-base) var(--yb-ease)}
+.svc-tile:hover,.svc-tile:focus-visible{background-color:var(--yb-white)!important;border-color:var(--yb-line-strong);box-shadow:var(--yb-sh-2)}
+.svc-tile:focus-visible{outline:2px solid var(--yb-ink);outline-offset:2px}
+.svc-tile .svc-go{transition:background-color var(--yb-t-fast) var(--yb-ease),color var(--yb-t-fast) var(--yb-ease)}
+.svc-tile:hover .svc-go,.svc-tile:focus-visible .svc-go{background-color:var(--yb-ink)!important;color:var(--yb-white)}
+.svc-tile .svc-arrow{display:inline-block;transition:transform var(--yb-t-base) var(--yb-ease)}.svc-tile:hover .svc-arrow{transform:translateX(3px)}
+
+/* Home: area carousel cards and reviews */
+.area-card{transition:box-shadow var(--yb-t-base) var(--yb-ease),border-color var(--yb-t-base) var(--yb-ease)}
+@media (hover:hover){.area-card[aria-pressed="false"]:hover{box-shadow:0 0 0 1px var(--yb-line-strong),var(--yb-sh-2)!important}}
+.area-card:active{opacity:.9}
+.yb-review{transition:border-color var(--yb-t-base) var(--yb-ease),box-shadow var(--yb-t-base) var(--yb-ease)}
+@media (hover:hover){.yb-review:hover{box-shadow:var(--yb-sh-2)}}
+
+/* Blog index cards */
+.post-card img{transition:opacity var(--yb-t-base) var(--yb-ease)}
+.post-card h3{transition:color var(--yb-t-fast) var(--yb-ease)}
+.post-card .post-arrow{display:inline-block;transition:transform var(--yb-t-base) var(--yb-ease)}
+@media (hover:hover){
+  .post-card:hover img{opacity:.92}
+  .post-card:hover .post-arrow{transform:translateX(3px)}
+  .post-card:hover h3{color:var(--yb-green-deep)}
+}
+
+/* ---------- 9. Map pins ------------------------------------------------- */
+.m-pin{transition:box-shadow var(--yb-t-fast) var(--yb-ease),background-color var(--yb-t-fast) var(--yb-ease),border-color var(--yb-t-fast) var(--yb-ease)}
+.m-pin:active{opacity:.85}
+@media (hover:hover){.m-pin[aria-pressed="false"]:hover{border-color:var(--yb-ink)!important;box-shadow:var(--yb-sh-2)!important;z-index:5}}
+
+/* ---------- 10. Forms --------------------------------------------------- */
+.yb-field-input{transition:border-color var(--yb-t-fast) var(--yb-ease),box-shadow var(--yb-t-fast) var(--yb-ease),background-color var(--yb-t-fast) var(--yb-ease)}
+@media (hover:hover){.yb-field-input:hover{border-color:var(--yb-line-strong)!important;background-color:var(--yb-surface-2)!important}}
+.yb-field-input:focus-visible,.yb-field-input:focus{border-color:var(--yb-ink)!important;box-shadow:var(--yb-ring);outline:0}
+.field{min-width:0;padding:10px 16px;border-radius:var(--yb-r-pill);display:flex;flex-direction:column;gap:2px;cursor:text;transition:background-color var(--yb-t-fast) var(--yb-ease)}
+.field input,.field select{border:0;outline:0;font:inherit;font-size:14px;color:var(--yb-ink);background:transparent;padding:0;min-height:24px;width:100%}
+.field:hover{background:var(--yb-surface-3)}
+
+/* Plain form controls (Business, Drive, Contact forms) */
+form input,form select,form textarea{transition:border-color var(--yb-t-fast) var(--yb-ease),box-shadow var(--yb-t-fast) var(--yb-ease)}
+
+form input:focus,form select:focus,form textarea:focus{border-color:var(--yb-ink);box-shadow:var(--yb-ring);outline:0}
+
+/* Dropdown options (booking widget) */
+.yb-opt{transition:background-color var(--yb-t-fast) var(--yb-ease)}
+.yb-opt:hover,.yb-opt:focus-visible{background-color:var(--yb-surface-3)!important;outline:0}
+.yb-opt[aria-selected="true"]:hover{background-color:var(--yb-mint)!important}
+.yb-opt:active{background-color:var(--yb-surface-hover)!important}
+
+/* ---------- 11. FAQ rows ------------------------------------------------ */
+.yb-faq-q{transition:color var(--yb-t-fast) var(--yb-ease)}
+.yb-faq-q .yb-faq-icon{transition:transform var(--yb-t-base) var(--yb-ease),background-color var(--yb-t-fast) var(--yb-ease)}
+@media (hover:hover){
+  .yb-faq-q:hover{color:var(--yb-green-deep)!important}
+  .yb-faq-q:hover .yb-faq-icon{background-color:var(--yb-surface-3)!important}
+}
+details>summary.yb-faq-q{list-style:none}
+details>summary.yb-faq-q::-webkit-details-marker{display:none}
+
+/* ---------- 12. Images ---------------------------------------------------
+   Style: "Green Line" flat illustration. Black linework, logo-green accents,
+   mint and white grounds, no photographs, no gradients.
+   Shapes: hero / section 24px radius; card images 16px; avatars round.
+   Cropping: always object-fit:cover with a per-image focal point.
+   ------------------------------------------------------------------------ */
+.yb-img{display:block;width:100%;object-fit:cover;background:var(--yb-mint)}
+
+/* ---------- 13. Reduced motion ----------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

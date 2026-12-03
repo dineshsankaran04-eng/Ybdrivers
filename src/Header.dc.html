@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Site header</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
@@ -18,22 +19,22 @@
 </a>
 <nav class="yb-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-weight: 500; font-size: 15px">
 <sc-for list="{{links}}" as="l" hint-placeholder-count="6">
-<a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
+<a class="yb-navlink" href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
 </sc-for>
 </nav>
 <div class="yb-actions" style="display: flex; gap: 8px; flex-wrap: nowrap; align-items: center">
-<a class="yb-call" href="tel:+919884467150" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #F3F3F3; color: #000; font-weight: 600; font-size: 15px; text-decoration: none">Call</a>
-<a href="https://wa.me/919884467150?text=Hi%20YBDrivers%2C%20I%20need%20a%20driver" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #000; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none">Book a driver</a>
+<a class="yb-call yb-btn yb-btn--soft" href="tel:+919884467150" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #F3F3F3; color: #000; font-weight: 600; font-size: 15px; text-decoration: none">Call</a>
+<a class="yb-btn yb-btn--ink" href="https://wa.me/919884467150?text=Hi%20YBDrivers%2C%20I%20need%20a%20driver" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #000; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none">Book a driver</a>
 <details class="yb-menu" style="display: none; position: relative">
-<summary aria-label="Menu" style="list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 999px; background: #F3F3F3; display: flex; align-items: center; justify-content: center">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<summary aria-label="Menu" class="yb-icon-btn" style="list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 999px; background: #F3F3F3; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="yb-ico-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="yb-ico-close" d="M6 6l12 12M18 6L6 18"></path></svg>
 </summary>
-<div class="yb-menu-panel" style="position: absolute; right: 0; top: 54px; width: 280px; background: #fff; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.18); padding: 8px; display: flex; flex-direction: column; z-index: 40">
-<a href="Main.dc.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 600">Home</a>
+<div class="yb-menu-panel" style="position: absolute; right: 0; top: 54px; width: 280px; background: #fff; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1); padding: 8px; display: flex; flex-direction: column; z-index: 40">
+<a class="yb-menu-item" href="Main.dc.html" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 600">Home</a>
 <sc-for list="{{links}}" as="l" hint-placeholder-count="7">
-<a href="{{l.href}}" aria-current="{{l.current}}" style="{{l.mstyle}}">{{l.label}}</a>
+<a class="yb-menu-item" href="{{l.href}}" aria-current="{{l.current}}" style="{{l.mstyle}}">{{l.label}}</a>
 </sc-for>
-<a href="tel:+919884467150" style="min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: 6px; border-radius: 999px; background: #F3F3F3; color: #000; font-weight: 600; text-decoration: none">Call +91 98844 67150</a>
+<a class="yb-menu-call" href="tel:+919884467150" style="min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: 6px; border-radius: 999px; background: #F3F3F3; color: #000; font-weight: 600; text-decoration: none">Call +91 98844 67150</a>
 </div>
 </details>
 </div>

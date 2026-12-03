@@ -172,6 +172,24 @@
       });
     });
     render(); // first pass replaces the prerendered markup with live handlers
+
+    // Mobile menu (<details class="yb-menu">): close on a tap or click outside it,
+    // on Escape (focus goes back to the menu button), and after choosing a link.
+    const closeMenus = (except) => {
+      document.querySelectorAll('details.yb-menu[open]').forEach((d) => { if (d !== except) d.removeAttribute('open'); });
+    };
+    document.addEventListener('click', (e) => {
+      const inMenu = e.target.closest && e.target.closest('details.yb-menu');
+      if (!inMenu) { closeMenus(); return; }
+      if (e.target.closest('.yb-menu-panel a')) inMenu.removeAttribute('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = document.querySelector('details.yb-menu[open]');
+      if (!open) return;
+      open.removeAttribute('open');
+      const s = open.querySelector('summary'); if (s) s.focus();
+    });
   }
 
   const api = { DCLogic, parse, renderComponent, makeComponent, mount };

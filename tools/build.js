@@ -72,6 +72,11 @@ function readDC(file) {
 }
 
 const registry = {};
+// design-system check: warn here, CI fails on it (tools/check-ds.js)
+{
+  const problems = require('./check-ds.js').run(SRC);
+  if (problems.length) console.warn('\nDesign-system warnings (' + problems.length + '):\n' + problems.join('\n') + '\n');
+}
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.dc.html'));
 for (const f of files) {
   const d = readDC(f);
@@ -136,6 +141,7 @@ for (const [file, page] of Object.entries(PAGES)) {
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="images/yb-mark.svg">
+<link rel="stylesheet" href="yb-system.css">
 ${def.helmet.trim()}
 ${page.head || ''}
 ${ldHtml}
@@ -164,6 +170,8 @@ ${ldHtml}
 for (const f of used) fs.copyFileSync(path.join(IMG, f), path.join(OUT, 'images', f));
 fs.copyFileSync(path.join(__dirname, 'yb-runtime.js'), path.join(OUT, 'yb-runtime.js'));
 fs.copyFileSync(path.join(__dirname, 'mobile.css'), path.join(OUT, 'mobile.css'));
+// design system stylesheet: lives with the canvas pages (src/yb-system.css)
+fs.copyFileSync(path.join(SRC, 'yb-system.css'), path.join(OUT, 'yb-system.css'));
 fs.copyFileSync(path.join(__dirname, 'map.js'), path.join(OUT, 'map.js'));
 // site icon: the round YB mark
 if (fs.existsSync(path.join(IMG, 'yb-mark.svg'))) {

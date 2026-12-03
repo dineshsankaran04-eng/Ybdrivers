@@ -4,18 +4,14 @@
 <meta charset="utf-8">
 <title>Safety &amp; About — YBDrivers</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff}
-a{color:#000}a:hover{color:#333}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
-.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+a{color:#000}a:hover{color:#222}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #000; font-size: 16px; line-height: 1.55">
@@ -28,14 +24,14 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
 <h1 style="font-size: 60px; font-weight: 800; line-height: 1.03; margin-bottom: 18px">Trust is the whole job.</h1>
 <p style="margin: 0; color: #BDBDBD; font-size: 19px; max-width: 560px">Someone else is driving your car, often with your family inside. Here's exactly how we choose, train and watch over every YB driver.</p>
 </div>
-<img src="/_blob/eac7970d1198f2b0f5e71123d1bebfea" alt="Verified YB driver with a shield and ID card" style="flex: 1 1 400px; min-width: 0; height: 380px; border-radius: 24px; background: #1F1F1F; color: #9E9E9E; width: 100%; object-fit: cover; display: block">
+<img src="/_blob/eac7970d1198f2b0f5e71123d1bebfea" alt="Verified YB driver with a shield and ID card" style="flex: 1 1 400px; min-width: 0; height: 380px; border-radius: 24px; background: #262626; color: #8A8A8A; width: 100%; object-fit: cover; display: block">
 </div>
 </section>
 
 <section style="padding: 88px 0">
 <div class="wrap">
 <h2 style="font-size: 40px; font-weight: 800; margin-bottom: 8px">Five checks before the first trip</h2>
-<p style="margin: 0 0 8px; font-size: 16px"><a href="BlogVerify.dc.html" style="color: #0E5C34; font-weight: 600">Read the full guide: how we verify every driver →</a></p>
+<p style="margin: 0 0 8px; font-size: 16px"><a class="yb-link" href="BlogVerify.dc.html" style="color: #0E5C34; font-weight: 600">Read the full guide: how we verify every driver →</a></p>
 <p style="margin: 0 0 36px; color: #5E5E5E; font-size: 18px">Every driver clears all five before their first trip.</p>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
@@ -84,7 +80,7 @@ h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
 <div class="wrap">
 <div style="background: #53FD97; border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
 <div><h2 style="font-size: 28px; font-weight: 800; margin-bottom: 6px">Something not right on a trip?</h2><p style="margin: 0; color: #08361C">Call or WhatsApp us any time. A real person picks up.</p></div>
-<a href="tel:+919884467150" class="pill" style="background: #000; color: #fff">Call +91 98844 67150</a>
+<a href="tel:+919884467150" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Call +91 98844 67150</a>
 </div>
 </div>
 </section>

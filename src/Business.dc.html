@@ -4,19 +4,14 @@
 <meta charset="utf-8">
 <title>YB for Business — YBDrivers</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff}
-a{color:#000}a:hover{color:#333}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
-.photo{background:#EBEBEB;color:#5E5E5E;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:500}
+a{color:#000}a:hover{color:#222}
 input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px solid #DDDDDD;border-radius:12px;padding:10px 14px;width:100%;box-sizing:border-box;background:#fff;color:#000}
 </style>
 </helmet>
@@ -29,7 +24,7 @@ input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px sol
 <p style="margin: 0 0 12px; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5E5E">YB for Business</p>
 <h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; margin-bottom: 16px">Reliable drivers and valet teams for your business</h1>
 <p style="margin: 0 0 28px; color: #4B4B4B; font-size: 19px">One partner for event valet, patient transport, vehicle movement and executive drivers, with monthly billing and GST invoices.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#quote" class="pill" style="background: #000; color: #fff">Get a quote</a><a href="tel:+919884467150" class="pill" style="background: #F3F3F3; color: #000">Talk to us</a></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#quote" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Get a quote</a><a href="tel:+919884467150" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">Talk to us</a></div>
 </div>
 <img src="/_blob/190a3e73c5ccc7c3a9ba9342f1e1f270" alt="YB valet team and supervisor at a venue entrance" style="flex: 1 1 420px; min-width: 0; height: 420px; border-radius: 24px; width: 100%; object-fit: cover; display: block">
 </div>
@@ -69,10 +64,10 @@ input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px sol
 <div style="flex: 1 1 380px; min-width: 0">
 <h2 style="font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 14px">Get a quote in one working day</h2>
 <p style="margin: 0 0 20px; color: #BDBDBD; font-size: 17px">Tell us what you need. We'll reply with a clear price and, for events, a short plan for the parking flow.</p>
-<p style="margin: 0 0 12px; color: #BDBDBD">Planning a wedding? Read our <a href="BlogValet.dc.html" style="color: #53FD97; font-weight: 600">valet parking checklist for wedding halls</a>.</p>
-<p style="margin: 0; color: #BDBDBD">Prefer to talk? <a href="tel:+919884467150" style="color: #53FD97; font-weight: 600">+91 98844 67150</a></p>
+<p style="margin: 0 0 12px; color: #BDBDBD">Planning a wedding? Read our <a class="yb-link" href="BlogValet.dc.html" style="color: #53FD97; font-weight: 600">valet parking checklist for wedding halls</a>.</p>
+<p style="margin: 0; color: #BDBDBD">Prefer to talk? <a class="yb-link" href="tel:+919884467150" style="color: #53FD97; font-weight: 600">+91 98844 67150</a></p>
 </div>
-<form aria-label="Business quote" style="flex: 1 1 520px; min-width: 0; background: #fff; color: #000; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<form aria-label="Business quote" style="flex: 1 1 520px; min-width: 0; background: #fff; color: #000; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Your name<input type="text"></label>
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Company / venue<input type="text"></label>
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Phone<input type="tel" placeholder="+91"></label>
@@ -80,7 +75,7 @@ input,select,textarea{font:inherit;font-size:15px;min-height:48px;border:1px sol
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date(s)<input type="text" placeholder="e.g. 18 Jan or ongoing"></label>
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Drivers needed<input type="number" min="1" placeholder="e.g. 10"></label>
 <label style="font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">Anything else<textarea rows="3"></textarea></label>
-<button type="button" class="pill" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Request quote</button>
+<button type="button" class="pill yb-btn yb-btn--ink" style="grid-column: 1 / -1; background: #000; color: #fff; border: 0">Request quote</button>
 </form>
 </div>
 </section>

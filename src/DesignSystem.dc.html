@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YBDrivers design system</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./yb-system.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+a{color:#000}a:hover{color:#222}
+.ds-sec{padding:72px 0;border-top:1px solid #EBEBEB}
+.ds-h{font-size:40px;font-weight:800;margin:0 0 8px}
+.ds-lead{font-size:17px;line-height:1.6;color:#4B4B4B;margin:0 0 36px;max-width:760px}
+.ds-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E5E5E}
+.ds-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#0E5C34;background:#EAFBF1;padding:2px 6px;border-radius:6px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #000; background: #fff">
+
+<section style="background: #000; color: #fff; padding: 80px 0 72px">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="max-width: 760px">
+<span style="display: inline-block; font-size: 13px; font-weight: 700; background: #53FD97; color: #000; padding: 4px 12px; border-radius: 999px">Design system · v1.1</span>
+<h1 style="font-size: 64px; font-weight: 800; line-height: 1.04; margin: 20px 0 16px">One way to build every YBDrivers page</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #BDBDBD">Uber's clarity for anything you tap, Airbnb's warmth for anything you read, shadcn's quiet interactions, and the logo green used as a signal, not as wallpaper. Every value below lives in <span class="ds-code" style="background: #141414; color: #53FD97">yb-system.css</span>, the one stylesheet all pages share.</p>
+</div>
+<img src="/_blob/4174e3d8fa7e9c3927cd071eb58d3842" alt="YBDrivers" style="height: 72px; width: auto; display: block; border-radius: 12px">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 48px">
+<sc-for list="{{principles}}" as="p" hint-placeholder-count="4">
+<div style="border: 1px solid #262626; border-radius: 16px; padding: 22px">
+<strong style="display: block; font-family: Manrope, Inter, sans-serif; font-size: 18px; margin-bottom: 6px">{{p.t}}</strong>
+<span style="font-size: 14px; line-height: 1.55; color: #BDBDBD">{{p.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="ds-sec" style="border-top: 0">
+<div class="wrap">
+<span class="ds-label">01 · Colour</span>
+<h2 class="ds-h">Colour</h2>
+<p class="ds-lead">Black and white do most of the work. Logo green marks the one thing to do next. Deep green is the only green allowed for text on white. Greys come from this list only.</p>
+<sc-for list="{{palettes}}" as="g" hint-placeholder-count="3">
+<div style="margin-bottom: 36px">
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 14px">{{g.name}}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px">
+<sc-for list="{{g.items}}" as="c" hint-placeholder-count="6">
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; overflow: hidden">
+<div style="{{c.sw}}"></div>
+<div style="padding: 12px 14px">
+<strong style="display: block; font-size: 14px">{{c.name}}</strong>
+<span class="ds-code">{{c.token}}</span>
+<div style="font-size: 13px; color: #5E5E5E; margin-top: 6px">{{c.hex}} · {{c.use}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<div style="background: #fff; border: 1px solid #EBEBEB; border-radius: 16px; padding: 20px"><strong style="font-size: 18px">Black on white</strong><div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">21:1 · all text</div></div>
+<div style="background: #fff; border: 1px solid #EBEBEB; border-radius: 16px; padding: 20px"><strong style="font-size: 18px; color: #0E5C34">Deep green on white</strong><div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">8.1:1 · links, prices</div></div>
+<div style="background: #53FD97; border-radius: 16px; padding: 20px"><strong style="font-size: 18px; color: #000">Black on logo green</strong><div style="font-size: 13px; color: #08361C; margin-top: 4px">15.9:1 · buttons, badges</div></div>
+<div style="background: #000; border-radius: 16px; padding: 20px"><strong style="font-size: 18px; color: #53FD97">Logo green on black</strong><div style="font-size: 13px; color: #BDBDBD; margin-top: 4px">15.9:1 · highlights on dark</div></div>
+<div style="background: #fff; border: 1px dashed #B42318; border-radius: 16px; padding: 20px"><strong style="font-size: 18px; color: #53FD97">Never: logo green text on white</strong><div style="font-size: 13px; color: #B42318; margin-top: 4px">1.3:1 · unreadable</div></div>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">02 · Type</span>
+<h2 class="ds-h">Typography</h2>
+<p class="ds-lead">Manrope ExtraBold for headings, tracked −2%. Inter for everything else. Body never drops below 15px, and long reads sit at 18px with 1.7 line height. On phones H1 steps down to 40px and H2 to 30px.</p>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{type}}" as="t" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #EBEBEB">
+<div><strong style="display: block; font-size: 14px">{{t.name}}</strong><span style="font-size: 13px; color: #5E5E5E">{{t.spec}}</span></div>
+<div style="{{t.style}}">{{t.sample}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">03 · Shape</span>
+<h2 class="ds-h">Spacing, corners and depth</h2>
+<p class="ds-lead">Spacing follows a 4px grid. There are four corner radii and three shadows. Anything else is a mistake.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px">
+<div>
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px">Spacing scale</h3>
+<sc-for list="{{space}}" as="s" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px"><span style="width: 44px; font-size: 13px; font-weight: 700">{{s.v}}</span><span style="{{s.bar}}"></span><span style="font-size: 13px; color: #5E5E5E">{{s.use}}</span></div>
+</sc-for>
+</div>
+<div>
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px">Corner radius</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{radii}}" as="r" hint-placeholder-count="4">
+<div><div style="{{r.box}}"></div><strong style="display: block; font-size: 14px; margin-top: 8px">{{r.name}} · {{r.v}}</strong><span style="font-size: 13px; color: #5E5E5E">{{r.use}}</span></div>
+</sc-for>
+</div>
+</div>
+<div>
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px">Elevation</h3>
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 8px">
+<sc-for list="{{shadows}}" as="s" hint-placeholder-count="3">
+<div style="{{s.box}}"><strong style="font-size: 15px">{{s.name}}</strong><div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">{{s.use}}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">04 · Buttons</span>
+<h2 class="ds-h">Buttons and their states</h2>
+<p class="ds-lead">Every button is a 48px pill: 44px in the header, 56px for the fare button. One primary per view. Buttons never move. Hover only changes the fill, to 90% strength. A press dims the button slightly. Keyboard focus shows a 2px black ring with a small gap. The bottom row is live: hover it.</p>
+<div style="display: grid; grid-template-columns: 200px repeat(4, minmax(0, 1fr)); gap: 14px 18px; align-items: center">
+<span></span><span class="ds-label">Rest</span><span class="ds-label">Hover</span><span class="ds-label">Pressed</span><span class="ds-label">Keyboard focus</span>
+<sc-for list="{{buttons}}" as="b" hint-placeholder-count="4">
+<div><strong style="display: block; font-size: 15px">{{b.name}}</strong><span style="font-size: 13px; color: #5E5E5E">{{b.use}}</span></div>
+<div style="{{b.stage}}"><span class="pill" style="{{b.rest}}">{{b.label}}</span></div>
+<div style="{{b.stage}}"><span class="pill" style="{{b.hover}}">{{b.label}}</span></div>
+<div style="{{b.stage}}"><span class="pill" style="{{b.press}}">{{b.label}}</span></div>
+<div style="{{b.stage}}"><span class="pill" style="{{b.focus}}">{{b.label}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; padding: 24px; border-radius: 24px; background: #F7F7F7">
+<span class="ds-label" style="margin-right: 8px">Try it</span>
+<a href="#buttons" class="pill yb-btn yb-btn--ink" style="background: #000; color: #fff">Book a driver <span class="yb-arrow">→</span></a>
+<a href="#buttons" class="pill yb-btn yb-btn--green" style="background: #53FD97; color: #000">Book on WhatsApp</a>
+<a href="#buttons" class="pill yb-btn yb-btn--soft" style="background: #F3F3F3; color: #000">Call</a>
+<span style="display: inline-flex; padding: 10px; border-radius: 999px; background: #000"><a href="#buttons" class="pill yb-btn yb-btn--white" style="background: #fff; color: #000">Call +91 98844 67150</a></span>
+<button type="button" class="yb-icon-btn yb-icon-btn--soft" aria-label="Fewer" style="width: 40px; height: 40px; border-radius: 12px; border: 0; background: #F3F3F3; font: inherit; font-size: 20px; font-weight: 600">−</button>
+<button type="button" class="yb-icon-btn yb-icon-btn--ink" aria-label="Use my location" style="width: 40px; height: 40px; border-radius: 12px; border: 0; background: #000; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#53FD97" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">05 · Controls</span>
+<h2 class="ds-h">Links, chips, tabs and fields</h2>
+<p class="ds-lead">Selected things go black. Hovered things get a soft grey fill. Focused fields get a black border and a faint grey halo. All of these are live.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Text links</span>
+<p style="font-size: 16px; line-height: 1.7; margin: 12px 0 0">Inline: <a href="#links" class="yb-link" style="color: #0E5C34; font-weight: 600">See full pricing →</a><br>On dark: <span style="background: #000; padding: 4px 10px; border-radius: 8px"><a href="#links" class="yb-link" style="color: #BDBDBD">Within city</a></span><br>Inside articles, links stay underlined so they don't depend on colour alone.</p>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Filter chips</span>
+<div role="tablist" aria-label="Example filter" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+<button type="button" role="tab" aria-selected="true" class="yb-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; background: #000; color: #fff; border: 1px solid #000">All</button>
+<button type="button" role="tab" aria-selected="false" class="yb-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; background: #fff; color: #000; border: 1px solid #DDDDDD; cursor: pointer">Trips</button>
+<button type="button" role="tab" aria-selected="false" class="yb-chip" style="min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; background: #fff; color: #000; border: 1px solid #DDDDDD; cursor: pointer">Pricing</button>
+</div>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Tabs</span>
+<div role="tablist" aria-label="Example tabs" style="display: flex; gap: 4px; border-bottom: 1px solid #EBEBEB; margin-top: 12px">
+<button type="button" role="tab" aria-selected="true" class="yb-tab" style="background: none; border: 0; border-bottom: 3px solid #000; min-height: 52px; padding: 0 16px; font: inherit; font-weight: 700">Within city</button>
+<button type="button" role="tab" aria-selected="false" class="yb-tab" style="background: none; border: 0; border-bottom: 3px solid transparent; min-height: 52px; padding: 0 16px; font: inherit; font-weight: 500; color: #5E5E5E; cursor: pointer">Outstation</button>
+</div>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Segmented choice</span>
+<div role="group" aria-label="Trip type" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid #DDDDDD; border-radius: 12px; margin-top: 12px">
+<button type="button" aria-pressed="true" class="yb-seg" style="min-height: 42px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 600; background: #000; color: #fff">One-way</button>
+<button type="button" aria-pressed="false" class="yb-seg" style="min-height: 42px; border-radius: 12px; border: 0; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: #000; cursor: pointer">Round trip</button>
+</div>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Text field</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; margin-top: 12px">Your name<input type="text" class="yb-field-input" placeholder="Click to see focus" style="font: inherit; font-size: 15px; min-height: 48px; border: 1px solid #DDDDDD; border-radius: 12px; padding: 10px 14px; box-sizing: border-box"></label>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Dropdown option</span>
+<div style="margin-top: 12px; border: 1px solid #EBEBEB; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1); border-radius: 16px; padding: 6px">
+<button type="button" class="yb-opt" aria-selected="true" style="width: 100%; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 12px; background: #EAFBF1; font: inherit; text-align: left">Normal car · selected</button>
+<button type="button" class="yb-opt" aria-selected="false" style="width: 100%; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 12px; background: #fff; font: inherit; text-align: left; cursor: pointer">Luxury car · hover me</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">06 · Navigation</span>
+<h2 class="ds-h">Header and mobile menu</h2>
+<p class="ds-lead">Desktop links turn soft grey on hover, and the current page stays grey and bold. Below 900px the links fold into the menu button, which turns black with a close icon while the menu is open. Each menu row gets a soft grey fill and a small chevron fades in. On phones the same thing happens on tap. Tapping outside the menu, or pressing Escape, closes it.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start">
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px">
+<span class="ds-label">Desktop nav</span>
+<nav aria-label="Example nav" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; font-weight: 500; font-size: 15px">
+<a href="#nav" class="yb-navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: #000; background: #F3F3F3; font-weight: 700">Services &amp; Pricing</a>
+<a href="#nav" class="yb-navlink" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: #000">Locations</a>
+<a href="#nav" class="yb-navlink" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: #000">Safety</a>
+</nav>
+</div>
+<div style="border: 1px solid #EBEBEB; border-radius: 24px; padding: 24px; background: #F7F7F7">
+<span class="ds-label">Mobile menu (open)</span>
+<div style="display: flex; justify-content: flex-end; margin-top: 12px"><span style="width: 44px; height: 44px; border-radius: 999px; background: #000; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></div>
+<div style="margin-top: 10px; background: #fff; border-radius: 16px; border: 1px solid #EBEBEB; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1); padding: 8px; display: flex; flex-direction: column">
+<a href="#nav" class="yb-menu-item" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 600">Home</a>
+<a href="#nav" class="yb-menu-item" aria-current="page" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 700; background: #F3F3F3">Services &amp; Pricing</a>
+<a href="#nav" class="yb-menu-item" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 500">Locations · hover me</a>
+<a href="#nav" class="yb-menu-item" style="min-height: 48px; display: flex; align-items: center; padding: 0 14px; border-radius: 12px; text-decoration: none; color: #000; font-weight: 500">Safety</a>
+<a href="#nav" class="yb-menu-call" style="min-height: 48px; display: flex; align-items: center; justify-content: center; margin-top: 6px; border-radius: 999px; background: #F3F3F3; color: #000; font-weight: 600; text-decoration: none">Call +91 98844 67150</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">07 · Cards</span>
+<h2 class="ds-h">Cards</h2>
+<p class="ds-lead">Cards stay where they are. On hover, a boxed card gets a slightly darker border and a soft shadow, its title turns deep green and its arrow moves 3px. Pictures dim very slightly instead of zooming. Service tiles go from grey to white with a hairline border. These are live.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding: 8px 0">
+<a href="#cards" class="svc-tile" style="background: #F3F3F3; border-radius: 16px; padding: 24px; text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 10px; min-height: 220px">
+<strong style="font-family: Manrope, Inter, sans-serif; font-size: 22px">Service tile</strong>
+<span style="font-size: 15px; color: #4B4B4B; line-height: 1.5">Grey at rest. White, with a hairline border and soft shadow on hover.</span>
+<span class="pill svc-go" style="margin-top: auto; align-self: flex-start; background: #fff; color: #000; min-height: 40px">See prices <span class="svc-arrow">→</span></span>
+</a>
+<a href="#cards" class="yb-card-link yb-card-link--boxed" style="background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none; color: #000; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.05)">
+<img src="/_blob/1936fd934746e6e133b1ddebb3ae1535" alt="City driving illustration" style="width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; display: block">
+<div style="padding: 18px 20px 22px"><h3 style="font-size: 19px; font-weight: 800">Content card</h3><div style="font-size: 14px; color: #5E5E5E; margin-top: 6px">Read the guide <span class="yb-arrow">→</span></div></div>
+</a>
+<a href="#cards" class="yb-card-link" style="text-decoration: none; color: #000; display: flex; flex-direction: column; gap: 8px">
+<div class="yb-media" style="border-radius: 16px"><img src="/_blob/4db524f3a7300be3d6b45bb4543f7061" alt="Guindy illustration" style="aspect-ratio: 4 / 3; height: auto; width: 100%; object-fit: cover; display: block"></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><strong>Area card</strong><span style="font-size: 14px">~30 min</span></div>
+<div style="font-size: 14px; color: #5E5E5E; margin-top: -6px">Image sits in a 16px frame; the title turns green on hover.</div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">08 · Imagery</span>
+<h2 class="ds-h">Images: the Green Line style</h2>
+<p class="ds-lead">Every picture is a flat illustration: clean black linework, logo-green accents and mint or white backgrounds. No photographs, no gradients, no stock people. Crop with object-fit: cover and set a focal point, so faces and cars are never cut off.</p>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; align-items: start">
+<figure style="margin: 0"><img src="/_blob/bf0c7ab2efc426f10aa6e6966beb8c5a" alt="A YB acting driver at the wheel" style="width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 50% 40%; border-radius: 24px; display: block; background: #EAFBF1"><figcaption style="font-size: 13px; color: #5E5E5E; margin-top: 8px"><strong style="color: #000">Hero and section</strong> · 4:3 or 16:10 · 24px corners</figcaption></figure>
+<figure style="margin: 0"><img src="/_blob/739389abe220b004307abe86a1ae81cc" alt="Besant Nagar illustration" style="width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 16px; display: block; background: #EAFBF1"><figcaption style="font-size: 13px; color: #5E5E5E; margin-top: 8px"><strong style="color: #000">Card image</strong> · 4:3 or 16:10 · 16px corners</figcaption></figure>
+<figure style="margin: 0"><img src="/_blob/96c61a474cd05595ce8f4cc43e7b11b5" alt="Driver avatar" style="width: 96px; height: 96px; object-fit: cover; border-radius: 999px; display: block; background: #EAFBF1"><figcaption style="font-size: 13px; color: #5E5E5E; margin-top: 8px"><strong style="color: #000">Avatar</strong> · 1:1 · round · 40 to 96px</figcaption></figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px">
+<div style="background: #EAFBF1; border-radius: 16px; padding: 20px 22px"><strong style="color: #0E5C34">Do</strong><ul style="margin: 8px 0 0; padding-left: 18px; line-height: 1.8; font-size: 15px"><li>Use one illustration style everywhere</li><li>Put the subject in the centre third, then set object-position</li><li>Add alt text that says what the picture shows</li><li>Save as WebP, at most 1600px wide</li></ul></div>
+<div style="background: #F7F7F7; border-radius: 16px; padding: 20px 22px"><strong style="color: #B42318">Don't</strong><ul style="margin: 8px 0 0; padding-left: 18px; line-height: 1.8; font-size: 15px"><li>Mix photos with illustrations</li><li>Use square corners, borders or drop shadows on pictures</li><li>Put text inside an image</li><li>Stretch an image, or crop out a head or a car</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="ds-sec">
+<div class="wrap">
+<span class="ds-label">09 · Motion</span>
+<h2 class="ds-h">Motion</h2>
+<p class="ds-lead">Motion confirms that something reacted. It never decorates. One easing curve for everything. If a visitor's device asks for reduced motion, every transition switches off.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{motion}}" as="m" hint-placeholder-count="4">
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; padding: 20px"><span class="ds-code">{{m.token}}</span><strong style="display: block; font-size: 22px; margin: 10px 0 4px">{{m.v}}</strong><span style="font-size: 14px; color: #5E5E5E">{{m.use}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="ds-sec" style="padding-bottom: 96px">
+<div class="wrap">
+<span class="ds-label">10 · For developers</span>
+<h2 class="ds-h">Class reference</h2>
+<p class="ds-lead">Page files keep their layout in inline styles. To make an element behave like the system, add its class. States live in yb-system.css and override the inline background where they need to.</p>
+<div style="border: 1px solid #EBEBEB; border-radius: 16px; overflow: hidden">
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="12">
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; padding: 14px 20px; border-bottom: 1px solid #EBEBEB; font-size: 15px"><span class="ds-code" style="align-self: start; justify-self: start">{{c.k}}</span><span style="color: #4B4B4B">{{c.v}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (hex, dark) => 'height:96px;background:' + hex + (dark ? '' : ';border-bottom:1px solid #EBEBEB');
+    const P = (name, items) => ({ name, items: items.map(([n, token, hex, use, dark]) => ({ name: n, token, hex, use, sw: sw(hex, dark) })) });
+    const palettes = [
+      P('Brand', [
+        ['Logo green', '--yb-green', '#53FD97', 'CTAs, badges, accents on dark', 1],
+        ['Green hover', '--yb-green-hover', '#6DFDA8', 'Green button hover (green at 90%)', 1],
+        ['Deep green', '--yb-green-deep', '#0E5C34', 'Links and prices on white', 1],
+        ['Green ink', '--yb-green-ink', '#08361C', 'Text on mint or green', 1],
+        ['Status green', '--yb-green-mid', '#1A9E50', 'Dots, icons, "fast" ETA', 1],
+        ['Mint', '--yb-mint', '#EAFBF1', 'Tinted panels, hover wash', 0],
+        ['Mint line', '--yb-mint-2', '#D6F2E0', 'Borders on mint', 0]
+      ]),
+      P('Neutrals', [
+        ['Ink', '--yb-ink', '#000000', 'Headings, primary buttons', 1],
+        ['Ink hover', '--yb-ink-hover', '#1F1F1F', 'Primary button hover (ink at 90%)', 1],
+        ['Text', '--yb-text', '#222222', 'Article body', 1],
+        ['Text 2', '--yb-text-2', '#4B4B4B', 'Secondary copy', 1],
+        ['Text 3', '--yb-text-3', '#5E5E5E', 'Meta, captions', 1],
+        ['Surface 2', '--yb-surface-2', '#F7F7F7', 'Quiet panels, table heads', 0],
+        ['Surface 3', '--yb-surface-3', '#F3F3F3', 'Soft buttons, tiles', 0],
+        ['Surface hover', '--yb-surface-hover', '#EBEBEB', 'Soft button hover', 0],
+        ['Line', '--yb-line', '#EBEBEB', 'Dividers', 0],
+        ['Line strong', '--yb-line-strong', '#DDDDDD', 'Input and chip borders', 0]
+      ]),
+      P('Dark surfaces and status', [
+        ['Dark 2', '--yb-dark-2', '#141414', 'Raised panels on black', 1],
+        ['Dark 3', '--yb-dark-3', '#3A3A3A', 'Dashes, idle markers on black', 1],
+        ['On dark 2', '--yb-on-dark-2', '#BDBDBD', 'Body text on black', 1],
+        ['On dark 3', '--yb-on-dark-3', '#8A8A8A', 'Fine print on black', 1],
+        ['Warning', '--yb-warn', '#F29B00', '"Book ahead" ETA dots', 1],
+        ['Warning bg', '--yb-warn-bg', '#FFE7B8', 'Notice panels', 0],
+        ['Info', '--yb-info', '#3C6E8C', 'Illustration accent', 1],
+        ['Info bg', '--yb-info-bg', '#CFE6F3', 'Illustration accent', 0],
+        ['Error', '--yb-error', '#B42318', 'Form errors only', 1]
+      ])
+    ];
+    const D = 'font-family:Manrope,Inter,sans-serif;letter-spacing:-0.02em;font-weight:800;';
+    const type = [
+      ['Display', 'Manrope 800 · 64/1.04', D + 'font-size:64px;line-height:1.04', 'Your car. Our driver.'],
+      ['H1', 'Manrope 800 · 48/1.1 · phone 40', D + 'font-size:48px;line-height:1.1', 'Verified acting drivers'],
+      ['H2', 'Manrope 800 · 36/1.15 · phone 30', D + 'font-size:36px;line-height:1.15', 'Every area we serve'],
+      ['H3', 'Manrope 800 · 22/1.25', D + 'font-size:22px;line-height:1.25', 'Within city, by the hour'],
+      ['Body large', 'Inter 400 · 18/1.7', 'font-size:18px;line-height:1.7;color:#222', 'A trained driver comes to you and drives your own car, so you can rest, work or celebrate.'],
+      ['Body', 'Inter 400 · 16/1.6', 'font-size:16px;line-height:1.6;color:#4B4B4B', 'Book in under a minute on WhatsApp. Pay after the trip.'],
+      ['Small', 'Inter 500 · 14/1.5', 'font-size:14px;line-height:1.5;color:#5E5E5E', 'Night pickups between 10 PM and 5:30 AM add ₹100.'],
+      ['Label', 'Inter 700 · 12 · caps +6%', 'font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E5E5E', 'Pickup location']
+    ].map(([name, spec, style, sample]) => ({ name, spec, style, sample }));
+    const space = [[4, 'Icon gaps'], [8, 'Tight groups'], [12, 'Chip and button gaps'], [16, 'Card inner gaps'], [24, 'Card padding, page gutter'], [32, 'Grid gaps'], [48, 'Block spacing'], [64, 'Section padding on phones'], [96, 'Section padding on desktop']]
+      .map(([v, use]) => ({ v: v + 'px', use, bar: 'display:inline-block;height:12px;border-radius:3px;background:#53FD97;width:' + v + 'px' }));
+    const radii = [['sm', 12, 'Inputs, small buttons, menu rows'], ['md', 16, 'Cards, tiles, card images'], ['lg', 24, 'Panels, hero images'], ['pill', 999, 'Buttons, chips, badges']]
+      .map(([name, v, use]) => ({ name, v: v === 999 ? '999px' : v + 'px', use, box: 'height:72px;background:#EAFBF1;border:2px solid #0E5C34;border-radius:' + Math.min(v, 36) + 'px' }));
+    const shadows = [
+      ['sm · resting', 'Cards, inputs, booking widget (with a 1px border)', '0 1px 2px 0 rgba(0,0,0,.05)'],
+      ['md · hover', 'A boxed card or tile under the pointer', '0 4px 6px -1px rgba(0,0,0,.08),0 2px 4px -2px rgba(0,0,0,.06)'],
+      ['lg · floating', 'Menus, dropdowns, popovers (with a 1px border)', '0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)']
+    ].map(([name, use, sh]) => ({ name, use, box: 'background:#fff;border:1px solid #EBEBEB;border-radius:16px;padding:18px 20px;box-shadow:' + sh }));
+    const B = 'display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;';
+    const L1 = '';
+    const btn = (name, use, label, bg, fg, hov, stage) => ({ name, use, label, stage: 'padding:18px 12px;border-radius:16px;display:flex;justify-content:center;background:' + stage,
+      rest: B + 'background:' + bg + ';color:' + fg,
+      hover: B + 'background:' + hov + ';color:' + fg + L1,
+      press: B + 'background:' + hov + ';color:' + fg + ';opacity:.85',
+      focus: B + 'background:' + bg + ';color:' + fg + ';outline:2px solid ' + (bg === '#fff' ? '#fff' : '#000') + ';outline-offset:2px' });
+    const buttons = [
+      btn('Primary · ink', 'Main action on white', 'Book a driver', '#000', '#fff', '#1F1F1F', '#F7F7F7'),
+      btn('Primary · green', 'WhatsApp, actions on dark', 'Book on WhatsApp', '#53FD97', '#000', '#6DFDA8', '#F7F7F7'),
+      btn('Secondary · soft', 'Second action on white', 'Call', '#F3F3F3', '#000', '#EBEBEB', '#fff'),
+      btn('Secondary · white', 'Second action on dark or green', 'Call to book', '#fff', '#000', '#F3F3F3', '#000')
+    ];
+    const motion = [['--yb-t-fast', '150 ms', 'Colour and border changes'], ['--yb-t-base', '200 ms', 'Shadows, arrows, menus'], ['--yb-t-slow', '300 ms', 'Image dim'], ['--yb-ease', 'cubic-bezier(.4,0,.2,1)', 'Every transition (shadcn default)']]
+      .map(([token, v, use]) => ({ token, v, use }));
+    const classes = [
+      ['.pill + .yb-btn .yb-btn--ink', 'Black pill button: hover, press and focus states'],
+      ['.yb-btn--green / --soft / --white', 'The other three button tones'],
+      ['.yb-arrow', 'An arrow inside a button or card that slides right on hover'],
+      ['.yb-icon-btn .yb-icon-btn--soft / --ink', 'Square 40px buttons: steppers, locate'],
+      ['.yb-link', 'Text link: underline grows in on hover (turns white in the footer)'],
+      ['.yb-navlink', 'Desktop header link'],
+      ['.yb-menu-item / .yb-menu-call', 'Mobile menu rows and the call button inside the menu'],
+      ['.yb-chip', 'Filter chip; needs aria-selected'],
+      ['.yb-tab', 'Underline tab; needs aria-selected'],
+      ['.yb-seg', 'Segmented choice; needs aria-pressed'],
+      ['.yb-field-input', 'Input or dropdown trigger: hover border and focus ring'],
+      ['.yb-opt', 'Option inside a dropdown list'],
+      ['.yb-card-link (+ --boxed)', 'Any card that is a link: title colour, arrow, image dim. --boxed adds the border and hover shadow'],
+      ['.yb-media', 'Frame around a card image (clips it to the corner radius)'],
+      ['.yb-faq-q', 'FAQ question button or summary'],
+      ['.card / .wrap / .photo', 'Resting card, 1240px page container, image placeholder']
+    ].map(([k, v]) => ({ k, v }));
+    const principles = [
+      ['Trust first', 'Real prices, real contact details, no invented numbers. Placeholders stay in [brackets] until they are true.'],
+      ['One clear next step', 'Each screen has one black or green primary button. Everything else is quieter.'],
+      ['Green is a signal', 'Logo green means "do this" or "good news". It never fills large areas behind text.'],
+      ['Quiet feedback', 'Everything reacts to hover, tap and keyboard focus, but only with colour, a hairline border or a soft shadow. Nothing jumps.']
+    ].map(([t, d]) => ({ t, d }));
+    return { palettes, type, space, radii, shadows, buttons, motion, classes, principles };
+  }
+}
+</script>
+</body>
+</html>

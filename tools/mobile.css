@@ -15,7 +15,7 @@ img{max-width:100%}
 @media (max-width: 1000px){
   .yb-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .yb-stat:nth-child(3){border-left:0!important}
-  .yb-stat:nth-child(n+3){border-top:2px dashed #2E2E2E}
+  .yb-stat:nth-child(n+3){border-top:2px dashed #262626}
 }
 
 @media (max-width: 760px){
