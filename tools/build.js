@@ -8,6 +8,21 @@ const [SRC, IMG, OUT] = process.argv.slice(2);
 // Public address of the site (custom domain set in GitHub Settings → Pages; DNS at Hover).
 const BASE = process.env.SITE_BASE || 'https://ybdrivers.in/';
 
+// Google Tag Manager container. GA4 and other tags are set up inside it at
+// tagmanager.google.com. Standard Google snippet: keep it unmodified.
+const GTM_ID = 'GTM-WKV3X56T';
+const GTM_HEAD = `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');</script>
+<!-- End Google Tag Manager -->`;
+const GTM_BODY = `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->`;
+
 const PAGES = {
   'Main.dc.html': { out: 'index.html', map: true, desc: 'Book a verified, trained acting driver for your own car in Chennai. City trips, outstation, monthly drivers and valet parking. Clear prices, 24x7 on WhatsApp.' },
   'Services.dc.html': { out: 'services.html', desc: 'Acting driver services and prices in Chennai: hourly city drivers, outstation trips, monthly drivers and event valet parking.' },
@@ -152,6 +167,7 @@ for (const [file, page] of Object.entries(PAGES)) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${GTM_HEAD}
 ${baseTag}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${def.title}</title>
 <meta name="description" content="${page.desc}">
@@ -172,6 +188,7 @@ ${ldHtml}
 <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
+${GTM_BODY}
 <div id="app">${body}</div>
 <script src="yb-runtime.js"></script>
 <script>
